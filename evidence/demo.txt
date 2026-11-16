@@ -1,0 +1,25 @@
+
+Complete initial run
+COMPLETE 3/3 shards; suite verdict passed
+Observed in verified shards: 30 passed, 0 failed, 0 errors, 0 skipped
+Exit 0
+
+Only 10 passing tests from one of three shards
+INCOMPLETE 1/3 shards; suite verdict unknown
+Observed in verified shards: 10 passed, 0 failed, 0 errors, 0 skipped
+missing 'linux/2': 'expected exactly one artifact for attempt 1, found 0'
+missing 'linux/3': 'expected exactly one artifact for attempt 1, found 0'
+Exit 2
+
+Missing required rerun, despite old passing report
+INCOMPLETE 2/3 shards; suite verdict unknown
+Observed in verified shards: 20 passed, 0 failed, 0 errors, 0 skipped
+missing 'linux/3': 'expected exactly one artifact for attempt 2, found 0'
+Ignored earlier attempt 1 for 'linux/3'
+Exit 2
+
+Partial rerun with explicit carry-forward
+COMPLETE 3/3 shards; suite verdict passed
+Observed in verified shards: 30 passed, 0 failed, 0 errors, 0 skipped
+Ignored earlier attempt 1 for 'linux/3'
+Exit 0

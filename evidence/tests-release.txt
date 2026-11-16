@@ -1,0 +1,29 @@
+test_diagnostics_identify_missing_attempt (test_core.ContractTests.test_diagnostics_identify_missing_attempt) ... ok
+test_fifo_and_symlinks_fail_without_opening (test_core.ContractTests.test_fifo_and_symlinks_fail_without_opening) ... ok
+test_fixture_catalog (test_core.ContractTests.test_fixture_catalog) ... ok
+test_full_sha256_commit_supported (test_core.ContractTests.test_full_sha256_commit_supported) ... ok
+test_incomplete_with_observed_failures_is_unknown (test_core.ContractTests.test_incomplete_with_observed_failures_is_unknown) ... ok
+test_input_bounds (test_core.ContractTests.test_input_bounds) ... ok
+test_invalid_cli_uses_exit_3 (test_core.ContractTests.test_invalid_cli_uses_exit_3) ... ok
+test_json_rejects_duplicate_keys_nonfinite_invalid_utf8 (test_core.ContractTests.test_json_rejects_duplicate_keys_nonfinite_invalid_utf8) ... ok
+test_read_only_and_order_independent (test_core.ContractTests.test_read_only_and_order_independent) ... ok
+test_receipt_is_exclusive_and_binds_bytes (test_core.ContractTests.test_receipt_is_exclusive_and_binds_bytes) ... ok
+test_strict_manifest_types (test_core.ContractTests.test_strict_manifest_types) ... ok
+test_unknown_file_and_directory_symlink (test_core.ContractTests.test_unknown_file_and_directory_symlink) ... ok
+test_error_precedence_multiple_failures (test_core.XmlTests.test_error_precedence_multiple_failures) ... ok
+test_properties_logs_and_unicode (test_core.XmlTests.test_properties_logs_and_unicode) ... ok
+test_rejected_xml (test_core.XmlTests.test_rejected_xml) ... ok
+test_testcase_limit (test_core.XmlTests.test_testcase_limit) ... ok
+test_expected_manifest_uses_job_outputs (test_integration.IntegrationTests.test_expected_manifest_uses_job_outputs) ... ok
+test_installed_module_demo (test_integration.IntegrationTests.test_installed_module_demo) ... ok
+test_missing_job_output_does_not_fallback (test_integration.IntegrationTests.test_missing_job_output_does_not_fallback) ... ok
+test_publisher_excludes_replaced_failure (test_integration.IntegrationTests.test_publisher_excludes_replaced_failure) ... ok
+test_publisher_rejects_incomplete_and_changed_reports (test_integration.IntegrationTests.test_publisher_rejects_incomplete_and_changed_reports) ... ok
+test_pytest_and_node_generated_reports (test_runners.RunnerCompatibility.test_pytest_and_node_generated_reports) ... ok
+test_generated_attempt_and_duplicate_combinations (test_selection_model.SelectionModelTests.test_generated_attempt_and_duplicate_combinations) ... ok
+test_oversized_report_is_rejected_before_read (test_selection_model.SelectionModelTests.test_oversized_report_is_rejected_before_read) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.683s
+
+OK

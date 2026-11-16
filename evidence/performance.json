@@ -8,22 +8,22 @@
   "inputs_unchanged": true,
   "summary": {
     "shardcheck": {
-      "median_seconds": 0.15359103300011157,
-      "max_peak_rss_mib": 10.625,
+      "median_seconds": 0.13893267000003107,
+      "max_peak_rss_mib": 10.5,
       "all_exit_zero": true
     },
     "junitparser_merge": {
-      "median_seconds": 7.612596295999992,
-      "max_peak_rss_mib": 49.5,
+      "median_seconds": 4.156630182000072,
+      "max_peak_rss_mib": 49.88671875,
       "all_exit_zero": true
     },
     "merge_model": {
-      "median_seconds": 0.10498508400019091,
+      "median_seconds": 0.0876799810000648,
       "max_peak_rss_mib": 10.5,
       "all_exit_zero": true
     },
     "shell_preflight": {
-      "median_seconds": 3.450871781999922,
+      "median_seconds": 2.7871363200001724,
       "max_peak_rss_mib": 10.0,
       "all_exit_zero": true
     }
@@ -32,23 +32,23 @@
     {
       "tool": "shardcheck",
       "repeat": 1,
-      "seconds": 0.145368709999957,
-      "peak_rss_kib": 10880,
+      "seconds": 0.13893267000003107,
+      "peak_rss_kib": 10752,
       "exit_code": 0,
       "stderr": ""
     },
     {
       "tool": "junitparser_merge",
       "repeat": 1,
-      "seconds": 7.815956918999973,
-      "peak_rss_kib": 50560,
+      "seconds": 4.366299044000016,
+      "peak_rss_kib": 50972,
       "exit_code": 0,
       "stderr": ""
     },
     {
       "tool": "merge_model",
       "repeat": 1,
-      "seconds": 0.10498508400019091,
+      "seconds": 0.09222964300010972,
       "peak_rss_kib": 10752,
       "exit_code": 0,
       "stderr": ""
@@ -56,7 +56,7 @@
     {
       "tool": "shell_preflight",
       "repeat": 1,
-      "seconds": 3.670163644000013,
+      "seconds": 2.7871363200001724,
       "peak_rss_kib": 10240,
       "exit_code": 0,
       "stderr": ""
@@ -64,23 +64,23 @@
     {
       "tool": "shardcheck",
       "repeat": 2,
-      "seconds": 0.16052124900011222,
-      "peak_rss_kib": 10880,
+      "seconds": 0.12709444200004327,
+      "peak_rss_kib": 10752,
       "exit_code": 0,
       "stderr": ""
     },
     {
       "tool": "junitparser_merge",
       "repeat": 2,
-      "seconds": 7.612596295999992,
-      "peak_rss_kib": 50688,
+      "seconds": 4.096472172999938,
+      "peak_rss_kib": 51020,
       "exit_code": 0,
       "stderr": ""
     },
     {
       "tool": "merge_model",
       "repeat": 2,
-      "seconds": 0.09882966999998644,
+      "seconds": 0.0876799810000648,
       "peak_rss_kib": 10752,
       "exit_code": 0,
       "stderr": ""
@@ -88,7 +88,7 @@
     {
       "tool": "shell_preflight",
       "repeat": 2,
-      "seconds": 3.2032395850001194,
+      "seconds": 3.130804014999967,
       "peak_rss_kib": 10240,
       "exit_code": 0,
       "stderr": ""
@@ -96,23 +96,23 @@
     {
       "tool": "shardcheck",
       "repeat": 3,
-      "seconds": 0.15359103300011157,
-      "peak_rss_kib": 10880,
+      "seconds": 0.13978343000007953,
+      "peak_rss_kib": 10624,
       "exit_code": 0,
       "stderr": ""
     },
     {
       "tool": "junitparser_merge",
       "repeat": 3,
-      "seconds": 7.10020316300006,
-      "peak_rss_kib": 50688,
+      "seconds": 4.156630182000072,
+      "peak_rss_kib": 51084,
       "exit_code": 0,
       "stderr": ""
     },
     {
       "tool": "merge_model",
       "repeat": 3,
-      "seconds": 0.1314218460001939,
+      "seconds": 0.0838215510000282,
       "peak_rss_kib": 10752,
       "exit_code": 0,
       "stderr": ""
@@ -120,7 +120,7 @@
     {
       "tool": "shell_preflight",
       "repeat": 3,
-      "seconds": 3.450871781999922,
+      "seconds": 2.7564878759999374,
       "peak_rss_kib": 10240,
       "exit_code": 0,
       "stderr": ""

@@ -59,7 +59,9 @@ def no_links(path: Path):
 
 def read_bytes(path: Path, limit: int):
     path = no_links(path)
-    require(stat.S_ISREG(path.stat().st_mode), 'expected a regular file')
+    metadata = path.stat()
+    require(stat.S_ISREG(metadata.st_mode), 'expected a regular file')
+    require(metadata.st_size <= limit, f'file exceeds {limit} byte limit')
     with path.open('rb') as stream:
         content = stream.read(limit + 1)
     require(len(content) <= limit, f'file exceeds {limit} byte limit')

@@ -1,0 +1,123 @@
+running bdist_wheel
+running build
+running build_py
+creating build/lib/shardcheck
+copying src/shardcheck/__init__.py -> build/lib/shardcheck
+copying src/shardcheck/__main__.py -> build/lib/shardcheck
+copying src/shardcheck/core.py -> build/lib/shardcheck
+copying src/shardcheck/cli.py -> build/lib/shardcheck
+running egg_info
+creating src/shardcheck.egg-info
+writing src/shardcheck.egg-info/PKG-INFO
+writing dependency_links to src/shardcheck.egg-info/dependency_links.txt
+writing entry points to src/shardcheck.egg-info/entry_points.txt
+writing top-level names to src/shardcheck.egg-info/top_level.txt
+writing manifest file 'src/shardcheck.egg-info/SOURCES.txt'
+reading manifest file 'src/shardcheck.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.md' under directory 'evidence'
+adding license file 'LICENSE'
+writing manifest file 'src/shardcheck.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/shardcheck
+copying build/lib/shardcheck/__init__.py -> build/bdist.linux-x86_64/wheel/./shardcheck
+copying build/lib/shardcheck/__main__.py -> build/bdist.linux-x86_64/wheel/./shardcheck
+copying build/lib/shardcheck/core.py -> build/bdist.linux-x86_64/wheel/./shardcheck
+copying build/lib/shardcheck/cli.py -> build/bdist.linux-x86_64/wheel/./shardcheck
+running install_egg_info
+Copying src/shardcheck.egg-info to build/bdist.linux-x86_64/wheel/./shardcheck-0.1.0rc1-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/shardcheck-0.1.0rc1.dist-info/WHEEL
+creating '/workspace/scratch/56f339672b75/shardcheck/dist/.tmp-ow71xwl4/shardcheck-0.1.0rc1-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'shardcheck/__init__.py'
+adding 'shardcheck/__main__.py'
+adding 'shardcheck/cli.py'
+adding 'shardcheck/core.py'
+adding 'shardcheck-0.1.0rc1.dist-info/licenses/LICENSE'
+adding 'shardcheck-0.1.0rc1.dist-info/METADATA'
+adding 'shardcheck-0.1.0rc1.dist-info/WHEEL'
+adding 'shardcheck-0.1.0rc1.dist-info/entry_points.txt'
+adding 'shardcheck-0.1.0rc1.dist-info/top_level.txt'
+adding 'shardcheck-0.1.0rc1.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+shardcheck-0.1.0rc1-py3-none-any.whl
+running sdist
+running egg_info
+writing src/shardcheck.egg-info/PKG-INFO
+writing dependency_links to src/shardcheck.egg-info/dependency_links.txt
+writing entry points to src/shardcheck.egg-info/entry_points.txt
+writing top-level names to src/shardcheck.egg-info/top_level.txt
+reading manifest file 'src/shardcheck.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.md' under directory 'evidence'
+adding license file 'LICENSE'
+writing manifest file 'src/shardcheck.egg-info/SOURCES.txt'
+running check
+creating shardcheck-0.1.0rc1
+creating shardcheck-0.1.0rc1/benchmarks
+creating shardcheck-0.1.0rc1/docs
+creating shardcheck-0.1.0rc1/evidence
+creating shardcheck-0.1.0rc1/examples
+creating shardcheck-0.1.0rc1/src/shardcheck
+creating shardcheck-0.1.0rc1/src/shardcheck.egg-info
+creating shardcheck-0.1.0rc1/tests
+creating shardcheck-0.1.0rc1/tests/runner_reports
+creating shardcheck-0.1.0rc1/tools
+copying files to shardcheck-0.1.0rc1...
+copying CHANGELOG.md -> shardcheck-0.1.0rc1
+copying CONTRIBUTING.md -> shardcheck-0.1.0rc1
+copying LICENSE -> shardcheck-0.1.0rc1
+copying MANIFEST.in -> shardcheck-0.1.0rc1
+copying README.md -> shardcheck-0.1.0rc1
+copying pyproject.toml -> shardcheck-0.1.0rc1
+copying benchmarks/compare.py -> shardcheck-0.1.0rc1/benchmarks
+copying benchmarks/junitparser_merge.py -> shardcheck-0.1.0rc1/benchmarks
+copying benchmarks/measure.py -> shardcheck-0.1.0rc1/benchmarks
+copying benchmarks/merge.py -> shardcheck-0.1.0rc1/benchmarks
+copying benchmarks/performance.py -> shardcheck-0.1.0rc1/benchmarks
+copying benchmarks/shell_check.sh -> shardcheck-0.1.0rc1/benchmarks
+copying benchmarks/xml_counts.py -> shardcheck-0.1.0rc1/benchmarks
+copying docs/CONTRACT.md -> shardcheck-0.1.0rc1/docs
+copying docs/INTEGRATION.md -> shardcheck-0.1.0rc1/docs
+copying docs/SECURITY.md -> shardcheck-0.1.0rc1/docs
+copying evidence/build-initial.txt -> shardcheck-0.1.0rc1/evidence
+copying evidence/comparison-initial-model.json -> shardcheck-0.1.0rc1/evidence
+copying evidence/comparison.json -> shardcheck-0.1.0rc1/evidence
+copying evidence/node-runner-stderr.txt -> shardcheck-0.1.0rc1/evidence
+copying evidence/performance.json -> shardcheck-0.1.0rc1/evidence
+copying evidence/pytest-runner.txt -> shardcheck-0.1.0rc1/evidence
+copying evidence/tests-after-parser-fix.txt -> shardcheck-0.1.0rc1/evidence
+copying evidence/tests-initial.txt -> shardcheck-0.1.0rc1/evidence
+copying evidence/tests-integration.txt -> shardcheck-0.1.0rc1/evidence
+copying examples/ci-shard.test.mjs -> shardcheck-0.1.0rc1/examples
+copying examples/demo.py -> shardcheck-0.1.0rc1/examples
+copying examples/github-actions.yml -> shardcheck-0.1.0rc1/examples
+copying examples/github_manifest.py -> shardcheck-0.1.0rc1/examples
+copying examples/prepare_publisher.py -> shardcheck-0.1.0rc1/examples
+copying examples/runner_sample.test.mjs -> shardcheck-0.1.0rc1/examples
+copying examples/shard-job.yml -> shardcheck-0.1.0rc1/examples
+copying examples/test_runner_sample.py -> shardcheck-0.1.0rc1/examples
+copying src/shardcheck/__init__.py -> shardcheck-0.1.0rc1/src/shardcheck
+copying src/shardcheck/__main__.py -> shardcheck-0.1.0rc1/src/shardcheck
+copying src/shardcheck/cli.py -> shardcheck-0.1.0rc1/src/shardcheck
+copying src/shardcheck/core.py -> shardcheck-0.1.0rc1/src/shardcheck
+copying src/shardcheck.egg-info/PKG-INFO -> shardcheck-0.1.0rc1/src/shardcheck.egg-info
+copying src/shardcheck.egg-info/SOURCES.txt -> shardcheck-0.1.0rc1/src/shardcheck.egg-info
+copying src/shardcheck.egg-info/dependency_links.txt -> shardcheck-0.1.0rc1/src/shardcheck.egg-info
+copying src/shardcheck.egg-info/entry_points.txt -> shardcheck-0.1.0rc1/src/shardcheck.egg-info
+copying src/shardcheck.egg-info/top_level.txt -> shardcheck-0.1.0rc1/src/shardcheck.egg-info
+copying tests/fixtures.py -> shardcheck-0.1.0rc1/tests
+copying tests/test_core.py -> shardcheck-0.1.0rc1/tests
+copying tests/test_integration.py -> shardcheck-0.1.0rc1/tests
+copying tests/test_runners.py -> shardcheck-0.1.0rc1/tests
+copying tests/runner_reports/node-24.22.1.xml -> shardcheck-0.1.0rc1/tests/runner_reports
+copying tests/runner_reports/pytest-8.3.5.xml -> shardcheck-0.1.0rc1/tests/runner_reports
+copying tools/build.py -> shardcheck-0.1.0rc1/tools
+copying tools/evaluation-requirements.txt -> shardcheck-0.1.0rc1/tools
+Writing shardcheck-0.1.0rc1/setup.cfg
+Creating tar archive
+removing 'shardcheck-0.1.0rc1' (and everything under it)
+shardcheck-0.1.0rc1.tar.gz

@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0rc1 — 2026-11-16
+
+Private evaluation candidate with exact per-shard attempt selection, explicit carry-forward, versioned receipts and JSON output, distinct evidence/test outcomes, constrained JUnit parsing, offline installation and publisher integration examples.
+
+Local validation includes a 29-scenario comparative catalog, two real runner formats and the 64-shard/100,000-case performance fixture. No public or hosted release has occurred.
+
+Development corrections retained in local history and evidence include namespace rejection and Node's direct-testcase-under-testsuites compatibility. Initial test failure logs are preserved.
