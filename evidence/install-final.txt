@@ -1,0 +1,7 @@
+Processing ./dist/shardcheck-0.1.0rc1-py3-none-any.whl
+Installing collected packages: shardcheck
+  Attempting uninstall: shardcheck
+    Found existing installation: shardcheck 0.1.0rc1
+    Uninstalling shardcheck-0.1.0rc1:
+      Successfully uninstalled shardcheck-0.1.0rc1
+Successfully installed shardcheck-0.1.0rc1
