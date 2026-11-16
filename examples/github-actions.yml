@@ -1,0 +1,60 @@
+# Copy to .github/workflows/shardcheck-demo.yml. Hosted execution is unverified.
+name: ShardCheck integration demonstration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shard1:
+    uses: ./.github/workflows/shard-job.yml
+    with:
+      shard: 1
+  shard2:
+    uses: ./.github/workflows/shard-job.yml
+    with:
+      shard: 2
+  shard3:
+    uses: ./.github/workflows/shard-job.yml
+    with:
+      shard: 3
+  report:
+    if: ${{ always() }}
+    needs: [shard1, shard2, shard3]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --no-index vendor/shardcheck-0.1.0rc1-py3-none-any.whl
+      - name: Declare expected shard attempts independently of artifacts
+        env:
+          SHARD1_ATTEMPT: ${{ needs.shard1.outputs.attempt }}
+          SHARD2_ATTEMPT: ${{ needs.shard2.outputs.attempt }}
+          SHARD3_ATTEMPT: ${{ needs.shard3.outputs.attempt }}
+        run: python examples/github_manifest.py expected.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shardcheck-${{ github.run_id }}-*
+          path: artifacts
+          merge-multiple: false
+      - name: Check completeness and reported test verdict
+        id: validate
+        shell: bash
+        run: |
+          set +e
+          shardcheck check expected.json artifacts --json > result.json
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat result.json
+          if [[ "$code" -ge 2 ]]; then exit "$code"; fi
+      - name: Select reports for existing publisher
+        run: python examples/prepare_publisher.py result.json artifacts publishable
+      # Your existing publisher goes here, reading publishable/*.xml.
+      # Do not point it at artifacts/**/*.xml, which includes obsolete attempts.
+      # The completeness gate must also be a required status check.
+      - name: Preserve complete failing-test verdict after publishing
+        if: ${{ steps.validate.outputs.code == '1' }}
+        run: exit 1

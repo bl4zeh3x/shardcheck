@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.3.5, pluggy-1.7.0
+rootdir: /workspace/scratch/56f339672b75/shardcheck
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 3 items
+
+shardcheck/examples/test_runner_sample.py .Fs                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_failure _________________________________
+
+    def test_failure():
+>       assert 'observed' == 'expected'
+E       AssertionError: assert 'observed' == 'expected'
+E         
+E         - expected
+E         + observed
+
+shardcheck/examples/test_runner_sample.py:10: AssertionError
+- generated xml file: /workspace/scratch/56f339672b75/shardcheck/tests/runner_reports/pytest-8.3.5.xml -
+=========================== short test summary info ============================
+FAILED shardcheck/examples/test_runner_sample.py::test_failure - AssertionErr...
+==================== 1 failed, 1 passed, 1 skipped in 0.02s ====================

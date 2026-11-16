@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="1" tests="3" time="0.018" timestamp="2026-11-16T16:26:04.531385+05:30" hostname="6a1c3621514a"><testcase classname="examples.test_runner_sample" name="test_pass" time="0.000" /><testcase classname="examples.test_runner_sample" name="test_failure" time="0.000"><failure message="AssertionError: assert 'observed' == 'expected'&#10;  &#10;  - expected&#10;  + observed">def test_failure():
+&gt;       assert 'observed' == 'expected'
+E       AssertionError: assert 'observed' == 'expected'
+E         
+E         - expected
+E         + observed
+
+shardcheck/examples/test_runner_sample.py:10: AssertionError</failure></testcase><testcase classname="examples.test_runner_sample" name="test_skip" time="0.000"><skipped type="pytest.skip" message="intentional compatibility fixture">/workspace/scratch/56f339672b75/shardcheck/examples/test_runner_sample.py:13: intentional compatibility fixture</skipped></testcase></testsuite></testsuites>

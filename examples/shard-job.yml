@@ -1,0 +1,48 @@
+# Copy to .github/workflows/shard-job.yml in a private evaluation checkout.
+name: One shard
+on:
+  workflow_call:
+    inputs:
+      shard:
+        type: number
+        required: true
+    outputs:
+      attempt:
+        value: ${{ jobs.test.outputs.attempt }}
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+      # Review and pin third-party actions to immutable commits before production use.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install --no-index vendor/shardcheck-0.1.0rc1-py3-none-any.whl
+      - id: identity
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Execute whole shard
+        env:
+          SHARD: ${{ inputs.shard }}
+        run: |
+          mkdir report
+          node --test --test-reporter=junit examples/ci-shard.test.mjs > report/report.xml
+      - name: Bind metadata to report bytes
+        if: ${{ always() && steps.identity.outcome == 'success' }}
+        env:
+          SHARD: ${{ inputs.shard }}
+        run: |
+          shardcheck receipt report/report.xml --run "$GITHUB_RUN_ID" --commit "$GITHUB_SHA" --shard "linux/$SHARD" --attempt "$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.identity.outcome == 'success' }}
+        with:
+          name: shardcheck-${{ github.run_id }}-${{ inputs.shard }}-${{ github.run_attempt }}
+          path: report/
+          if-no-files-found: error

@@ -1,0 +1,878 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "fixture_origin": "self-authored controlled cases",
+  "timing_note": "Single invocation per small case, includes process startup; not a performance distribution.",
+  "rows": [
+    {
+      "case": "complete",
+      "tool": "shardcheck",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.052423411000063425,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 30,\n    \"skipped\": 0,\n    \"tests\": 30\n  },\n  \"exit_code\": 0,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [],\n  \"verdict\": \"passed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "complete",
+      "tool": "merge_model",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.027185977999920397,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "complete",
+      "tool": "shell_preflight",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.24531065600001511,
+      "stdout": "COMPLETE, failing tests=0\n",
+      "stderr": ""
+    },
+    {
+      "case": "reported_failure",
+      "tool": "shardcheck",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matches_contract": true,
+      "seconds": 0.03867167700002483,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 1,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 21\n  },\n  \"exit_code\": 1,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [],\n  \"verdict\": \"failed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 1,\n        \"passed\": 0,\n        \"skipped\": 0,\n        \"tests\": 1\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "reported_failure",
+      "tool": "merge_model",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matches_contract": true,
+      "seconds": 0.028782542000044486,
+      "stdout": "{\"errors\": 0, \"failures\": 1, \"skipped\": 0, \"tests\": 21}\n",
+      "stderr": ""
+    },
+    {
+      "case": "reported_failure",
+      "tool": "shell_preflight",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matches_contract": true,
+      "seconds": 0.20755608599995412,
+      "stdout": "COMPLETE, failing tests=1\n",
+      "stderr": ""
+    },
+    {
+      "case": "one_of_three",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.030475782999928924,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 10,\n    \"skipped\": 0,\n    \"tests\": 10\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/2\",\n      \"source\": null\n    },\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/3\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verified_shards\": 1,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "one_of_three",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.024932308999950692,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 10}\n",
+      "stderr": ""
+    },
+    {
+      "case": "one_of_three",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.07369962699999633,
+      "stdout": "",
+      "stderr": "linux/2 expected attempt 1, found 0 artifacts\nlinux/3 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "missing_first",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.047883645999945657,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_first",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.029016125999987707,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 20}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_first",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.16216218300007768,
+      "stdout": "",
+      "stderr": "linux/1 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "missing_last",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.03129431799993654,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/3\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_last",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.0253764520000459,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 20}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_last",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.12584330700008195,
+      "stdout": "",
+      "stderr": "linux/3 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "no_artifacts",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.030653509999979178,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 0,\n    \"skipped\": 0,\n    \"tests\": 0\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    },\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/2\",\n      \"source\": null\n    },\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/3\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [],\n  \"verified_shards\": 0,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "no_artifacts",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.026214480000021467,
+      "stdout": "",
+      "stderr": "no reports\n"
+    },
+    {
+      "case": "no_artifacts",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.01678215899994484,
+      "stdout": "",
+      "stderr": "linux/1 expected attempt 1, found 0 artifacts\nlinux/2 expected attempt 1, found 0 artifacts\nlinux/3 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "partial_rerun",
+      "tool": "shardcheck",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.038462930999912714,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 30,\n    \"skipped\": 0,\n    \"tests\": 30\n  },\n  \"exit_code\": 0,\n  \"expected_shards\": 3,\n  \"ignored\": [\n    {\n      \"attempt\": 1,\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"issues\": [],\n  \"verdict\": \"passed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 2,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3-retry\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "partial_rerun",
+      "tool": "merge_model",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.028874034000068605,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 40}\n",
+      "stderr": ""
+    },
+    {
+      "case": "partial_rerun",
+      "tool": "shell_preflight",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.1899274999999534,
+      "stdout": "Ignored earlier attempt 1 for linux/3\nCOMPLETE, failing tests=0\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_retry",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.030955027999993945,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [\n    {\n      \"attempt\": 1,\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 2, found 0\",\n      \"shard\": \"linux/3\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_retry",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.030833879999931924,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_retry",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.13572448999991593,
+      "stdout": "Ignored earlier attempt 1 for linux/3\n",
+      "stderr": "linux/3 expected attempt 2, found 0 artifacts\n"
+    },
+    {
+      "case": "old_failure_replaced",
+      "tool": "shardcheck",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.0313145650000024,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 30,\n    \"skipped\": 0,\n    \"tests\": 30\n  },\n  \"exit_code\": 0,\n  \"expected_shards\": 3,\n  \"ignored\": [\n    {\n      \"attempt\": 1,\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"issues\": [],\n  \"verdict\": \"passed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 2,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3-retry\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "old_failure_replaced",
+      "tool": "merge_model",
+      "expected_exit": 0,
+      "actual_exit": 1,
+      "matches_contract": false,
+      "seconds": 0.027071225999975468,
+      "stdout": "{\"errors\": 0, \"failures\": 1, \"skipped\": 0, \"tests\": 31}\n",
+      "stderr": ""
+    },
+    {
+      "case": "old_failure_replaced",
+      "tool": "shell_preflight",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.1791831400000774,
+      "stdout": "Ignored earlier attempt 1 for linux/3\nCOMPLETE, failing tests=0\n",
+      "stderr": ""
+    },
+    {
+      "case": "carry_forward_failure",
+      "tool": "shardcheck",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matches_contract": true,
+      "seconds": 0.029011080000032052,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 1,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 21\n  },\n  \"exit_code\": 1,\n  \"expected_shards\": 3,\n  \"ignored\": [\n    {\n      \"attempt\": 1,\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"issues\": [],\n  \"verdict\": \"failed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 1,\n        \"passed\": 0,\n        \"skipped\": 0,\n        \"tests\": 1\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 2,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3-retry\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "carry_forward_failure",
+      "tool": "merge_model",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matches_contract": true,
+      "seconds": 0.021233312999925147,
+      "stdout": "{\"errors\": 0, \"failures\": 1, \"skipped\": 0, \"tests\": 31}\n",
+      "stderr": ""
+    },
+    {
+      "case": "carry_forward_failure",
+      "tool": "shell_preflight",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matches_contract": true,
+      "seconds": 0.17710540299992772,
+      "stdout": "Ignored earlier attempt 1 for linux/3\nCOMPLETE, failing tests=1\n",
+      "stderr": ""
+    },
+    {
+      "case": "duplicate",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.028494911000052525,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"duplicate\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 2\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "duplicate",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.028282919000048423,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 40}\n",
+      "stderr": ""
+    },
+    {
+      "case": "duplicate",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.13997601400001258,
+      "stdout": "",
+      "stderr": "linux/1 expected attempt 1, found 2 artifacts\n"
+    },
+    {
+      "case": "conflicting_duplicate",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.02694948500004557,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"duplicate\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 2\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "conflicting_duplicate",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 1,
+      "matches_contract": false,
+      "seconds": 0.026208905999965282,
+      "stdout": "{\"errors\": 0, \"failures\": 1, \"skipped\": 0, \"tests\": 31}\n",
+      "stderr": ""
+    },
+    {
+      "case": "conflicting_duplicate",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.15142359999993005,
+      "stdout": "",
+      "stderr": "linux/1 expected attempt 1, found 2 artifacts\n"
+    },
+    {
+      "case": "wrong_commit",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.02962710999997853,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    },\n    {\n      \"code\": \"invalid_artifact\",\n      \"message\": \"commit mismatch\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "wrong_commit",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.02573340799995094,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "wrong_commit",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.13852562099998522,
+      "stdout": "",
+      "stderr": "wrong identity linux/1 <fixtures>/wrong_commit/artifacts/shard-1\nlinux/1 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "wrong_run",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.030799376000004486,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    },\n    {\n      \"code\": \"invalid_artifact\",\n      \"message\": \"workflow run mismatch\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "wrong_run",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.025265352000019448,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "wrong_run",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.1293379350000805,
+      "stdout": "",
+      "stderr": "wrong identity linux/1 <fixtures>/wrong_run/artifacts/shard-1\nlinux/1 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "unexpected_shard",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.027993419000040376,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    },\n    {\n      \"code\": \"invalid_artifact\",\n      \"message\": \"unexpected shard\",\n      \"shard\": \"mac/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "unexpected_shard",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.023591386000020975,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "unexpected_shard",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.11808648200008065,
+      "stdout": "",
+      "stderr": "unexpected shard mac/1\nlinux/1 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "future_attempt",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.029543648999947436,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    },\n    {\n      \"code\": \"invalid_artifact\",\n      \"message\": \"unexpected future attempt 2, expected 1\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "future_attempt",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.028073554999991757,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "future_attempt",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.12369457399995554,
+      "stdout": "",
+      "stderr": "future attempt linux/1 2\nlinux/1 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "bad_hash",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.02565437999999176,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_report\",\n      \"message\": \"report sha256 mismatch\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "bad_hash",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.021885596000061014,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "bad_hash",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.13752692900004604,
+      "stdout": "",
+      "stderr": "hash mismatch linux/1\n"
+    },
+    {
+      "case": "malformed_xml",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.02837514700001975,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_report\",\n      \"message\": \"malformed XML at line 1\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "malformed_xml",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.023476357999925312,
+      "stdout": "",
+      "stderr": "syntax error: line 1, column 0\n"
+    },
+    {
+      "case": "malformed_xml",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.15489388299999973,
+      "stdout": "",
+      "stderr": "syntax error: line 1, column 0\ninvalid XML linux/1\n"
+    },
+    {
+      "case": "truncated_xml",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.0293166139999812,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_report\",\n      \"message\": \"malformed XML at line 1\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "truncated_xml",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.027081321999958163,
+      "stdout": "",
+      "stderr": "unclosed token: line 1, column 308\n"
+    },
+    {
+      "case": "truncated_xml",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.15657803399994918,
+      "stdout": "",
+      "stderr": "unclosed token: line 1, column 308\ninvalid XML linux/1\n"
+    },
+    {
+      "case": "false_counters",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.032233712999982345,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_report\",\n      \"message\": \"tests counter mismatch: declared 2, observed 1\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "false_counters",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.0210607589999654,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 21}\n",
+      "stderr": ""
+    },
+    {
+      "case": "false_counters",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.1671978389999822,
+      "stdout": "",
+      "stderr": "tests counter mismatch\ninvalid XML linux/1\n"
+    },
+    {
+      "case": "empty",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.032057107000014184,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_report\",\n      \"message\": \"empty report not permitted\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.026535616000046502,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 20}\n",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.17149621300006856,
+      "stdout": "",
+      "stderr": "empty report linux/1\n"
+    },
+    {
+      "case": "allowed_empty",
+      "tool": "shardcheck",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.03566699600003176,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 0,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [],\n  \"verdict\": \"passed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 0,\n        \"skipped\": 0,\n        \"tests\": 0\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "allowed_empty",
+      "tool": "merge_model",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.04388370100002703,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 20}\n",
+      "stderr": ""
+    },
+    {
+      "case": "allowed_empty",
+      "tool": "shell_preflight",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.19136301399998956,
+      "stdout": "COMPLETE, failing tests=0\n",
+      "stderr": ""
+    },
+    {
+      "case": "skipped",
+      "tool": "shardcheck",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.04205033400000957,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 1,\n    \"tests\": 21\n  },\n  \"exit_code\": 0,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [],\n  \"verdict\": \"passed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 0,\n        \"skipped\": 1,\n        \"tests\": 1\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "skipped",
+      "tool": "merge_model",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.032900793999942834,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 1, \"tests\": 21}\n",
+      "stderr": ""
+    },
+    {
+      "case": "skipped",
+      "tool": "shell_preflight",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.15681174799999553,
+      "stdout": "COMPLETE, failing tests=0\n",
+      "stderr": ""
+    },
+    {
+      "case": "nested_suites",
+      "tool": "shardcheck",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.0297515330000806,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 21,\n    \"skipped\": 0,\n    \"tests\": 21\n  },\n  \"exit_code\": 0,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [],\n  \"verdict\": \"passed\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 1,\n        \"skipped\": 0,\n        \"tests\": 1\n      },\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 3,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "nested_suites",
+      "tool": "merge_model",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.023635684000055335,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 21}\n",
+      "stderr": ""
+    },
+    {
+      "case": "nested_suites",
+      "tool": "shell_preflight",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matches_contract": true,
+      "seconds": 0.17628223799999887,
+      "stdout": "COMPLETE, failing tests=0\n",
+      "stderr": ""
+    },
+    {
+      "case": "entity",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.028969959999926687,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_report\",\n      \"message\": \"DTD and entity declarations are forbidden\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "entity",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.026382438999917213,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 21}\n",
+      "stderr": ""
+    },
+    {
+      "case": "entity",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.16122040300001572,
+      "stdout": "",
+      "stderr": "unsupported declarations or encoding\ninvalid XML linux/1\n"
+    },
+    {
+      "case": "unsafe_path",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.0372725109999692,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_report\",\n      \"message\": \"symlink paths are not supported\",\n      \"shard\": \"linux/1\",\n      \"source\": \"shard-1\"\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "unsafe_path",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.025018506000037632,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "unsafe_path",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.09760118799999873,
+      "stdout": "",
+      "stderr": "invalid layout <fixtures>/unsafe_path/artifacts/shard-1\nlinux/1 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "missing_receipt",
+      "tool": "shardcheck",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.03016706999994767,
+      "stdout": "{\n  \"complete\": false,\n  \"counts\": {\n    \"errors\": 0,\n    \"failures\": 0,\n    \"passed\": 20,\n    \"skipped\": 0,\n    \"tests\": 20\n  },\n  \"exit_code\": 2,\n  \"expected_shards\": 3,\n  \"ignored\": [],\n  \"issues\": [\n    {\n      \"code\": \"invalid_artifact\",\n      \"message\": \"artifact must contain only receipt.json and report.xml\",\n      \"shard\": null,\n      \"source\": \"shard-1\"\n    },\n    {\n      \"code\": \"missing\",\n      \"message\": \"expected exactly one artifact for attempt 1, found 0\",\n      \"shard\": \"linux/1\",\n      \"source\": null\n    }\n  ],\n  \"verdict\": \"unknown\",\n  \"verified\": [\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/2\",\n      \"source\": \"shard-2\"\n    },\n    {\n      \"attempt\": 1,\n      \"counts\": {\n        \"errors\": 0,\n        \"failures\": 0,\n        \"passed\": 10,\n        \"skipped\": 0,\n        \"tests\": 10\n      },\n      \"shard\": \"linux/3\",\n      \"source\": \"shard-3\"\n    }\n  ],\n  \"verified_shards\": 2,\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_receipt",
+      "tool": "merge_model",
+      "expected_exit": 2,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.02938386100004209,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "missing_receipt",
+      "tool": "shell_preflight",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matches_contract": true,
+      "seconds": 0.11091363599996384,
+      "stdout": "",
+      "stderr": "invalid layout <fixtures>/missing_receipt/artifacts/shard-1\nlinux/1 expected attempt 1, found 0 artifacts\n"
+    },
+    {
+      "case": "duplicate_manifest",
+      "tool": "shardcheck",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "matches_contract": true,
+      "seconds": 0.0273586759999489,
+      "stdout": "{\n  \"complete\": false,\n  \"error\": \"duplicate expected shard\",\n  \"exit_code\": 3,\n  \"verdict\": \"unknown\",\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "duplicate_manifest",
+      "tool": "merge_model",
+      "expected_exit": 3,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.022374446000071657,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "duplicate_manifest",
+      "tool": "shell_preflight",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "matches_contract": true,
+      "seconds": 0.006839999999897373,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "unknown_manifest_field",
+      "tool": "shardcheck",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "matches_contract": true,
+      "seconds": 0.025814693000029365,
+      "stdout": "{\n  \"complete\": false,\n  \"error\": \"expected exactly these fields: commit, run, shards, version\",\n  \"exit_code\": 3,\n  \"verdict\": \"unknown\",\n  \"version\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "case": "unknown_manifest_field",
+      "tool": "merge_model",
+      "expected_exit": 3,
+      "actual_exit": 0,
+      "matches_contract": false,
+      "seconds": 0.030970840999998472,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"skipped\": 0, \"tests\": 30}\n",
+      "stderr": ""
+    },
+    {
+      "case": "unknown_manifest_field",
+      "tool": "shell_preflight",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "matches_contract": true,
+      "seconds": 0.007133638000027531,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -121,13 +121,13 @@ def junit(data: bytes):
     except UnicodeError as error:
         raise Invalid('JUnit must be UTF-8') from error
     require('\x00' not in text, 'JUnit must be UTF-8 without NUL')
-    parser = expat.ParserCreate()
+    parser = expat.ParserCreate(namespace_separator='}')
     stack, suites = [], []
     totals = dict(tests=0, failures=0, errors=0, skipped=0)
     current = None
     allowed = {
         None: {'testsuite', 'testsuites'},
-        'testsuites': {'testsuite'},
+        'testsuites': {'testsuite', 'testcase'},
         'testsuite': {'testsuite', 'testcase', 'properties', 'system-out', 'system-err'},
         'testcase': {'failure', 'error', 'skipped', 'system-out', 'system-err', 'properties'},
         'properties': {'property'},
@@ -243,13 +243,13 @@ def check(manifest_path: Path, artifacts: Path):
             continue
         directory, rec = matches[0]
         try:
-            data = read_bytes(directory / 'report.xml', MAX_REPORT)
+            data = read_bytes(directory / 'report.xml', min(MAX_REPORT, max(0, MAX_TOTAL - total_bytes)))
             total_bytes += len(data)
             require(total_bytes <= MAX_TOTAL, 'total report byte limit exceeded')
             require(hashlib.sha256(data).hexdigest() == rec['sha256'], 'report sha256 mismatch')
             counts = junit(data)
             require(counts['tests'] > 0 or requirement['allow_empty'], 'empty report not permitted')
-            verified.append(dict(shard=slot, attempt=attempt, source=directory.name, counts=counts))
+            verified.append(dict(shard=slot, attempt=attempt, source=directory.name, sha256=rec['sha256'], counts=counts))
             for key in totals:
                 totals[key] += counts[key]
         except (Invalid, OSError) as error:
@@ -260,7 +260,7 @@ def check(manifest_path: Path, artifacts: Path):
                 verdict=('failed' if failed else 'passed') if complete else 'unknown',
                 exit_code=(1 if failed else 0) if complete else 2,
                 expected_shards=len(expected), verified_shards=len(verified),
-                counts=totals, verified=verified, ignored=ignored,
+                counts=totals, verified=verified, ignored=sorted(ignored, key=lambda x: (x['shard'], x['attempt'], x['source'])),
                 issues=sorted(issues, key=lambda x: (x['shard'] or '', x['source'] or '', x['code'], x['message'])))
 
 

@@ -1,0 +1,31 @@
+test_diagnostics_identify_missing_attempt (test_core.ContractTests.test_diagnostics_identify_missing_attempt) ... ok
+test_fifo_and_symlinks_fail_without_opening (test_core.ContractTests.test_fifo_and_symlinks_fail_without_opening) ... ok
+test_fixture_catalog (test_core.ContractTests.test_fixture_catalog) ... ok
+test_full_sha256_commit_supported (test_core.ContractTests.test_full_sha256_commit_supported) ... ok
+test_incomplete_with_observed_failures_is_unknown (test_core.ContractTests.test_incomplete_with_observed_failures_is_unknown) ... ok
+test_input_bounds (test_core.ContractTests.test_input_bounds) ... ok
+test_invalid_cli_uses_exit_3 (test_core.ContractTests.test_invalid_cli_uses_exit_3) ... ok
+test_json_rejects_duplicate_keys_nonfinite_invalid_utf8 (test_core.ContractTests.test_json_rejects_duplicate_keys_nonfinite_invalid_utf8) ... ok
+test_read_only_and_order_independent (test_core.ContractTests.test_read_only_and_order_independent) ... ok
+test_receipt_is_exclusive_and_binds_bytes (test_core.ContractTests.test_receipt_is_exclusive_and_binds_bytes) ... ok
+test_strict_manifest_types (test_core.ContractTests.test_strict_manifest_types) ... ok
+test_unknown_file_and_directory_symlink (test_core.ContractTests.test_unknown_file_and_directory_symlink) ... ok
+test_error_precedence_multiple_failures (test_core.XmlTests.test_error_precedence_multiple_failures) ... ok
+test_properties_logs_and_unicode (test_core.XmlTests.test_properties_logs_and_unicode) ... ok
+test_rejected_xml (test_core.XmlTests.test_rejected_xml) ... 
+  test_rejected_xml (test_core.XmlTests.test_rejected_xml) (case=b'<testsuite xmlns="urn:other"/>') ... FAIL
+test_testcase_limit (test_core.XmlTests.test_testcase_limit) ... ok
+
+======================================================================
+FAIL: test_rejected_xml (test_core.XmlTests.test_rejected_xml) (case=b'<testsuite xmlns="urn:other"/>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/56f339672b75/shardcheck/tests/test_core.py", line 166, in test_rejected_xml
+    with self.subTest(case=case[:60]), self.assertRaises(core.Invalid):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.106s
+
+FAILED (failures=1)
