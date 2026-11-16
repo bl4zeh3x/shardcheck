@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==82.0.1", "wheel==0.46.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shardcheck"
+version = "0.1.0rc1"
+description = "Check complete CI shard evidence before publishing JUnit results"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+
+[project.scripts]
+shardcheck = "shardcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
