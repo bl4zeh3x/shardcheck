@@ -33,7 +33,15 @@ run: |
   exit "$code"
 ```
 
-Use the fixed expected mapping from the workflow design. Do not populate it from artifacts. A cancelled or skipped dependency or unavailable attempt output fails setup. A failed job that still reports an attempt may supply complete failing-test evidence. The collector preserves the reported verdict and only stages the selected attempts. Treat any nonzero staging exit as failure and publish only after staging succeeds. Use a fresh staging directory per run.
+Use the fixed expected mapping from the workflow design. Do not populate it from artifacts. A cancelled or skipped dependency or unavailable attempt output fails setup. A failed job that still reports an attempt may supply complete failing-test evidence. The collector preserves the reported verdict and only stages the selected attempts. Treat any nonzero staging exit as failure and publish only after staging succeeds. Use a fresh working directory for each attempt or choose fresh output paths. The manifest command refuses to overwrite `expected.json`, and staging refuses to reuse `publishable`. For a local integration exercise, supply `GITHUB_RUN_ID` and `GITHUB_SHA` (the same run ID and full commit recorded in the receipts), as well as `SHARDCHECK_NEEDS`. GitHub Actions sets the first two automatically.
+
+The following sample context represents a passing unit job retained from attempt 1 and a passing integration job rerun in attempt 2.
+
+```bash
+export GITHUB_RUN_ID=1234 GITHUB_SHA=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+export SHARDCHECK_NEEDS='{"unit_job":{"result":"success","outputs":{"attempt":"1"}},"integration_job":{"result":"success","outputs":{"attempt":"2"}}}'
+shardcheck github-manifest expected.json --shard unit_job=unit --shard integration_job=integration
+```
 
 ## Reproduce the local comparison
 

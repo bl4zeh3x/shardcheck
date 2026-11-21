@@ -18,7 +18,10 @@ def expected_manifest(bindings, env):
     except (json.JSONDecodeError, RecursionError) as error:
         raise Invalid('SHARDCHECK_NEEDS must contain a GitHub needs JSON object') from error
     require(isinstance(needs, dict), 'GitHub needs context must be an object')
-    spec = dict(version=1, run=env.get('GITHUB_RUN_ID'), commit=env.get('GITHUB_SHA'), shards=[])
+    run, commit = env.get('GITHUB_RUN_ID'), env.get('GITHUB_SHA')
+    require(run, 'GITHUB_RUN_ID is required')
+    require(commit, 'GITHUB_SHA is required')
+    spec = dict(version=1, run=run, commit=commit, shards=[])
     for job, shard in mapping.items():
         record = needs.get(job)
         require(isinstance(record, dict), f'job {job!r} is absent from needs')

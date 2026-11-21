@@ -39,6 +39,13 @@ class GitHubManifestTests(unittest.TestCase):
             with self.subTest(bindings=bindings), self.assertRaises(Invalid):
                 self.make(JOB, bindings)
 
+    def test_reports_missing_workflow_identity(self):
+        for key in ENV:
+            env = dict(ENV, SHARDCHECK_NEEDS=json.dumps(dict(shard1=JOB)))
+            del env[key]
+            with self.subTest(key=key), self.assertRaisesRegex(Invalid, key):
+                expected_manifest(['shard1=unit'], env)
+
     def test_duplicate_needs_member_is_refused(self):
         with self.assertRaisesRegex(Invalid, 'duplicate JSON key'):
             expected_manifest(MAPPING, dict(ENV, SHARDCHECK_NEEDS='{"shard1":{},"shard1":{}}'))
