@@ -86,7 +86,10 @@ def load_json(path):
 
 
 def manifest(path):
-    value = load_json(path)
+    return validate_manifest(load_json(path))
+
+
+def validate_manifest(value):
     fields(value, ['version', 'run', 'commit', 'shards'])
     require(type(value['version']) is int and value['version'] == 1, 'unsupported manifest version')
     identity(value)

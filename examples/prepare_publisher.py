@@ -27,4 +27,11 @@ def prepare(result_path, artifacts, destination):
 
 
 if __name__ == '__main__':
-    prepare(*sys.argv[1:])
+    if len(sys.argv) != 4:
+        sys.exit('usage: prepare_publisher.py RESULT ARTIFACTS DESTINATION')
+    try:
+        prepare(*sys.argv[1:])
+    except (Invalid, OSError, KeyError, TypeError, AttributeError, json.JSONDecodeError) as error:
+        print(f'Cannot stage reports: {ascii(str(error))}', file=sys.stderr)
+        sys.exit(3)
+    print(f'Selected reports staged in {ascii(sys.argv[3])}')

@@ -1,0 +1,78 @@
+name: ShardCheck private validation
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        type: choice
+        required: true
+        default: pass
+        options:
+          - pass
+          - failing
+          - missing
+          - repair
+          - stale
+          - wrong-run
+          - wrong-commit
+          - producer-failed
+          - cancel
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shard1:
+    uses: ./.github/workflows/shardcheck-validation-shard.yml
+    with:
+      shard: 1
+      scenario: ${{ inputs.scenario }}
+  shard2:
+    uses: ./.github/workflows/shardcheck-validation-shard.yml
+    with:
+      shard: 2
+      scenario: ${{ inputs.scenario }}
+  shard3:
+    uses: ./.github/workflows/shardcheck-validation-shard.yml
+    with:
+      shard: 3
+      scenario: ${{ inputs.scenario }}
+  report:
+    if: ${{ always() }}
+    needs: [shard1, shard2, shard3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SHARDCHECK_NEEDS: ${{ toJSON(needs) }}
+      SCENARIO: ${{ inputs.scenario }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install .
+      - run: mkdir -p artifacts validation
+      - uses: actions/download-artifact@v4.3.0
+        id: download
+        continue-on-error: true
+        with:
+          pattern: shardcheck-${{ github.run_id }}-*
+          path: artifacts
+          merge-multiple: false
+      - name: Record artifact inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+        run: |
+          printf '%s\n' "$DOWNLOAD_OUTCOME" > validation/download-outcome.txt
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" > validation/artifacts.json
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > validation/jobs-at-collection.json
+      - name: Compare validators and stage publisher input
+        run: python3 examples/validation.py artifacts validation
+      - uses: actions/upload-artifact@v4.6.2
+        if: ${{ always() }}
+        with:
+          name: validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: validation/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Preserve validator exit
+        if: ${{ always() }}
+        run: exit "$(cat validation/exit-code)"

@@ -1,11 +1,13 @@
 """Public CLI. JSON is a stable, versioned interface; terminal strings are escaped."""
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
 from . import __version__
 from .core import Invalid, check, make_receipt, no_links
+from .github import expected_manifest
 
 
 class Parser(argparse.ArgumentParser):
@@ -28,8 +30,16 @@ def main(argv=None):
     seal.add_argument('--commit', required=True)
     seal.add_argument('--shard', required=True)
     seal.add_argument('--attempt', required=True, type=int)
+    github = sub.add_parser('github-manifest', help='Build a manifest from GitHub Actions job outputs')
+    github.add_argument('manifest', type=Path)
+    github.add_argument('--shard', action='append', required=True, metavar='JOB=SHARD')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'github-manifest':
+            spec = expected_manifest(args.shard, os.environ)
+            with no_links(args.manifest).open('x', encoding='utf-8') as output:
+                output.write(json.dumps(spec, sort_keys=True, indent=2) + '\n')
+            return 0
         if args.command == 'receipt':
             if args.report.name != 'report.xml':
                 raise Invalid('report must be named report.xml')

@@ -108,3 +108,6 @@ See [evaluation](docs/EVALUATION.md) for all outcomes, measured costs, counterev
 - [Maintenance and contributions](CONTRIBUTING.md)
 
 MIT license proposed for an eventual authorized public release. Authorship disclosure is in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+The rc2 [private validation guide](docs/PRIVATE_VALIDATION.md) covers the GitHub
+`needs` adapter, a copyable publisher integration and the hosted rerun matrix.

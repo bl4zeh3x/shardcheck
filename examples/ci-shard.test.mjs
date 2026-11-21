@@ -8,3 +8,10 @@ for (let i = 0; i < 10; i++) {
     assert.equal((shard + i) - i, shard);
   });
 }
+
+const scenario = process.env.SCENARIO;
+const attempt = Number(process.env.GITHUB_RUN_ATTEMPT);
+if (shard === 3 && (scenario === 'failing' ||
+    (['repair', 'stale'].includes(scenario) && attempt === 1))) {
+  test('controlled failing test', () => assert.fail('controlled failure'));
+}

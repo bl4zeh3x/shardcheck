@@ -6,7 +6,9 @@ Install the supplied wheel and run `python examples/demo.py`. The four scenarios
 
 The fuller `tests/fixtures.py` catalog and comparison harness reproduce malformed evidence and failing-test cases. `python benchmarks/compare.py` requires the optional evaluation dependencies described in REPRODUCING.md.
 
-## GitHub Actions recipe
+## Original rc1 GitHub Actions recipe
+
+For the rc2 adapter, full workflow files and validation matrix, use [the private validation guide](PRIVATE_VALIDATION.md).
 
 The two YAML files are a realistic **unexecuted hosted recipe**. Local helper behavior and fixture selection are tested. Deployment/publication have not been authorized or attempted.
 

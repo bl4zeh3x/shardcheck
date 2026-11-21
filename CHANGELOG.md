@@ -7,3 +7,9 @@ Private evaluation candidate with exact per-shard attempt selection, explicit ca
 Local validation includes a 29-scenario comparative catalog, two real runner formats and the 64-shard/100,000-case performance fixture. No public or hosted release has occurred.
 
 Development corrections retained in local history and evidence include namespace rejection and Node's direct-testcase-under-testsuites compatibility. Initial test failure logs are preserved.
+
+## 0.1.0rc2 — private validation candidate
+
+- Add an offline GitHub `needs` adapter with explicit job-to-shard bindings and fail-closed attempt validation.
+- Add controlled private-hosted scenarios and an independent shell integration comparator.
+- Report publisher staging errors without Python tracebacks.

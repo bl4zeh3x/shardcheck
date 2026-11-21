@@ -1,0 +1,63 @@
+name: One validation shard
+on:
+  workflow_call:
+    inputs:
+      shard:
+        required: true
+        type: number
+      scenario:
+        required: true
+        type: string
+    outputs:
+      attempt:
+        value: ${{ jobs.test.outputs.attempt }}
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      SHARD: ${{ inputs.shard }}
+      SCENARIO: ${{ inputs.scenario }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: '24'
+      - run: python3 -m pip install .
+      - id: identity
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Produce the complete shard report
+        id: producer
+        run: |
+          if [[ "$SHARD" == 3 && "$SCENARIO" == producer-failed ]]; then exit 7; fi
+          if [[ "$SHARD" == 3 && "$SCENARIO" == cancel ]]; then sleep 120; fi
+          mkdir report
+          node --test --test-reporter=junit examples/ci-shard.test.mjs > report/report.xml
+      - name: Bind report receipt
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          if [[ ! -s report/report.xml ]]; then exit 0; fi
+          run="$GITHUB_RUN_ID"
+          commit="$GITHUB_SHA"
+          if [[ "$SHARD" == 3 ]]; then
+            case "$SCENARIO" in
+              missing) exit 0 ;;
+              stale) if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then exit 7; fi ;;
+              wrong-run) run=synthetic-wrong-run ;;
+              wrong-commit) commit=$(printf '%040d' 0) ;;
+            esac
+          fi
+          shardcheck receipt report/report.xml --run "$run" --commit "$commit" --shard "linux/$SHARD" --attempt "$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4.6.2
+        if: ${{ !cancelled() && hashFiles('report/receipt.json') != '' }}
+        with:
+          name: shardcheck-${{ github.run_id }}-${{ inputs.shard }}-${{ github.run_attempt }}
+          path: report/
+          retention-days: 3
+          if-no-files-found: error
