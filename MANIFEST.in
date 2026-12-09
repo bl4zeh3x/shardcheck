@@ -4,4 +4,4 @@ recursive-include examples *.py *.mjs *.yml
 recursive-include tests *.py *.xml
 recursive-include benchmarks *.py *.sh
 recursive-include tools *.py *.txt
-recursive-include evidence *.json *.txt *.md
+recursive-include evidence *.json *.txt

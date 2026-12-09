@@ -67,7 +67,8 @@ class ContractTests(unittest.TestCase):
                 before = (path.parent / 'receipt.json').read_bytes()
                 self.assertEqual(main(args), 3)
             self.assertEqual(before, (path.parent / 'receipt.json').read_bytes())
-            self.assertEqual(core.receipt(path.parent / 'receipt.json')['sha256'], hashlib.sha256(PASS).hexdigest())
+            self.assertEqual(core.parse_receipt((path.parent / 'receipt.json').read_bytes())['sha256'],
+                             hashlib.sha256(PASS).hexdigest())
 
     def test_json_rejects_duplicate_keys_nonfinite_invalid_utf8(self):
         for value in [b'{"run":1,"run":2}', b'{"x":NaN}', b'\xff', b'{' * 2000]:
@@ -124,6 +125,36 @@ class ContractTests(unittest.TestCase):
                 with self.assertRaises(core.Invalid):
                     core.check(manifest, reports)
 
+    def test_receipt_budget_includes_invalid_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest, reports = build(Path(tmp), 'complete')
+            invalid = reports / 'shard-1' / 'receipt.json'
+            invalid_bytes = b'?' * 64
+            invalid.write_bytes(invalid_bytes)
+            second_size = (reports / 'shard-2' / 'receipt.json').stat().st_size
+            with patch.object(core, 'MAX_RECEIPTS_TOTAL', second_size + len(invalid_bytes) - 1):
+                result = core.check(manifest, reports)
+            self.assertEqual(result['exit_code'], 2)
+            self.assertEqual(result['verified_shards'], 0)
+            self.assertTrue(any(issue['source'] == 'shard-2' and 'byte limit' in issue['message']
+                                for issue in result['issues']))
+
+    def test_file_size_is_checked_on_open_descriptor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'regular'
+            path.write_bytes(b'123')
+            fstat = os.fstat
+
+            def inspect_descriptor(fd):
+                self.assertEqual(fstat(fd).st_ino, path.stat().st_ino)
+                return os.stat_result((path.stat().st_mode, 0, 0, 0, 0, 0, 50, 0, 0, 0))
+
+            with patch.object(core.os, 'fstat', side_effect=inspect_descriptor) as inspected:
+                with self.assertRaisesRegex(core.Invalid, 'file exceeds'):
+                    core.read_bytes(path, 10)
+            inspected.assert_called_once()
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'requires POSIX FIFOs')
     def test_fifo_and_symlinks_fail_without_opening(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'fifo'
@@ -157,6 +188,23 @@ class ContractTests(unittest.TestCase):
 
 
 class XmlTests(unittest.TestCase):
+    def test_nested_suites_roll_up_outcomes_and_check_each_declared_count(self):
+        xml = b'''<testsuites tests="4" failures="1" errors="1" skipped="1"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="report.xsd">
+            <testcase name="top"/>
+            <testsuite tests="3" errors="1">
+              <testcase name="failed"><failure/></testcase>
+              <testsuite tests="2" errors="1">
+                <testcase name="error"><error/></testcase>
+                <testcase name="skip"><skipped/></testcase>
+              </testsuite>
+            </testsuite>
+          </testsuites>'''
+        self.assertEqual(core.junit(xml), dict(tests=4, passed=1, failures=1, errors=1, skipped=1))
+        with self.assertRaisesRegex(core.Invalid, 'tests counter mismatch: declared 1, observed 2'):
+            core.junit(xml.replace(b'<testsuite tests="2"', b'<testsuite tests="1"'))
+
     def test_error_precedence_multiple_failures(self):
         counts = core.junit(b'<testsuite><testcase name="a"><failure/><failure/><error/></testcase></testsuite>')
         self.assertEqual(counts['tests'], 1)

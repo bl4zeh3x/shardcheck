@@ -18,6 +18,7 @@ CASES = (
     ('missing', [1, 1, 1], [(1, 1), (2, 1)], 2),
     ('repair', [1, 1, 2], [(1, 1), (2, 1), (3, 1), (3, 2)], 0),
     ('stale', [1, 1, 2], [(1, 1), (2, 1), (3, 1)], 2),
+    ('stale-passing', [1, 1, 2], [(1, 1), (2, 1), (3, 1)], 2),
     ('full-rerun', [2, 2, 2], [(1, 1), (2, 1), (3, 1), (1, 2), (2, 2), (3, 2)], 0),
     ('collector-only', [1, 1, 1], [(1, 1), (2, 1), (3, 1)], 0),
     ('wrong-run', [1, 1, 1], [(1, 1), (2, 1), (3, 1)], 2),
@@ -25,6 +26,7 @@ CASES = (
     ('producer-failed', [1, 1, 1], [(1, 1), (2, 1)], 2),
     ('producer-cancelled', [1, 1, 1], [(1, 1), (2, 1)], 3),
     ('missing-output', [1, 1, 1], [(1, 1), (2, 1), (3, 1)], 3),
+    ('future-output', [1, 1, 3], [(1, 1), (2, 1), (3, 1)], 3),
 )
 
 
@@ -43,7 +45,7 @@ def main(destination):
                 needs['shard3']['result'] = 'cancelled'
             if name == 'missing-output':
                 needs['shard3']['outputs'] = {}
-            run_attempt = 2 if name == 'collector-only' else max(attempts)
+            run_attempt = 2 if name in ('collector-only', 'future-output') else max(attempts)
             env = dict(os.environ, GITHUB_RUN_ID='345', GITHUB_SHA=COMMIT,
                        GITHUB_RUN_ATTEMPT=str(run_attempt), SCENARIO=name,
                        SHARDCHECK_NEEDS=json.dumps(needs))

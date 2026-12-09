@@ -87,7 +87,7 @@ shardcheck stage result.json artifacts publishable
 # Configure your existing publisher to read publishable/*.xml
 ```
 
-The staging command rechecks report hashes and rejects incomplete results. It requires a new destination directory and removes partial output on failure. Use the staged reports only after the command succeeds. See [the integration guide](docs/INTEGRATION.md) for a runnable three-job recipe, missing-artifact and partial-rerun exercises, and authorization boundaries.
+The staging command rechecks report hashes and rejects incomplete results. It requires a new destination directory and removes partial output after handled validation or write errors. Use the staged reports only after the command succeeds. See [the integration guide](docs/INTEGRATION.md) for a runnable three-job recipe and partial-rerun exercises.
 
 ## Does it add value?
 

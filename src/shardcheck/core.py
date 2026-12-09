@@ -10,6 +10,7 @@ import stat
 from xml.parsers import expat
 
 MAX_JSON = 1 << 20
+MAX_RECEIPTS_TOTAL = 16 << 20
 MAX_REPORT = 16 << 20
 MAX_TOTAL = 256 << 20
 MAX_SHARDS = 4096
@@ -59,10 +60,16 @@ def no_links(path: Path):
 
 def read_bytes(path: Path, limit: int):
     path = no_links(path)
-    metadata = path.stat()
-    require(stat.S_ISREG(metadata.st_mode), 'expected a regular file')
-    require(metadata.st_size <= limit, f'file exceeds {limit} byte limit')
-    with path.open('rb') as stream:
+    require(stat.S_ISREG(path.stat().st_mode), 'expected a regular file')
+
+    def open_regular(filename, flags):
+        return os.open(filename, flags | getattr(os, 'O_NOFOLLOW', 0) |
+                       getattr(os, 'O_NONBLOCK', 0))
+
+    with open(path, 'rb', opener=open_regular) as stream:
+        metadata = os.fstat(stream.fileno())
+        require(stat.S_ISREG(metadata.st_mode), 'expected a regular file')
+        require(metadata.st_size <= limit, f'file exceeds {limit} byte limit')
         content = stream.read(limit + 1)
     require(len(content) <= limit, f'file exceeds {limit} byte limit')
     return content
@@ -93,12 +100,16 @@ def parse_json(text, message='invalid UTF-8 JSON'):
         raise Invalid(message) from error
 
 
-def load_json(path):
+def decode_json(content, message='invalid UTF-8 JSON'):
     try:
-        text = read_bytes(path, MAX_JSON).decode('utf-8')
+        text = content.decode('utf-8')
     except UnicodeError as error:
-        raise Invalid('invalid UTF-8 JSON') from error
-    return parse_json(text)
+        raise Invalid(message) from error
+    return parse_json(text, message)
+
+
+def load_json(path):
+    return decode_json(read_bytes(path, MAX_JSON))
 
 
 def manifest(path):
@@ -121,8 +132,8 @@ def validate_manifest(value):
     return value, expected
 
 
-def receipt(path):
-    value = load_json(path)
+def parse_receipt(content):
+    value = decode_json(content)
     fields(value, ['version', 'run', 'commit', 'shard', 'attempt', 'sha256'])
     require(type(value['version']) is int and value['version'] == 1, 'unsupported receipt version')
     identity(value)
@@ -135,7 +146,7 @@ def junit(data: bytes):
     """Count testcase outcomes, reconcile declared counters, reject unsupported XML.
 
     Event parsing keeps no testcase tree. Suites aggregate descendant cases.
-    UTF-8 only, with no DTD/entities, namespaces, or vendor extension elements.
+    UTF-8 only, with no DTD/entities, namespaced elements, or vendor extension elements.
     """
     try:
         text = data.decode('utf-8-sig')
@@ -157,7 +168,8 @@ def junit(data: bytes):
     def start(tag, attrs):
         nonlocal current
         parent = stack[-1] if stack else None
-        require(tag in allowed.get(parent, set()), f'unsupported JUnit element {tag!r} inside {parent!r}')
+        if tag not in allowed.get(parent, ()):
+            raise Invalid(f'unsupported JUnit element {tag!r} inside {parent!r}')
         require(len(stack) < MAX_DEPTH, 'XML depth limit exceeded')
         stack.append(tag)
         if tag in {'testsuite', 'testsuites'}:
@@ -185,15 +197,19 @@ def junit(data: bytes):
             require(totals['tests'] <= MAX_TESTS, 'testcase limit exceeded')
             if current:
                 totals[current] += 1
-            for _, counts in suites:
-                counts['tests'] += 1
-                if current:
-                    counts[current] += 1
+            counts = suites[-1][1]
+            counts['tests'] += 1
+            if current:
+                counts[current] += 1
         elif tag in {'testsuite', 'testsuites'}:
             declared, observed = suites.pop()
             for key, count in declared.items():
                 require(observed[key] == count,
                         f'{key} counter mismatch: declared {count}, observed {observed[key]}')
+            if suites:
+                parent_counts = suites[-1][1]
+                for key, count in observed.items():
+                    parent_counts[key] += count
         stack.pop()
 
     def forbidden(*_):
@@ -230,6 +246,7 @@ def check(manifest_path: Path, artifacts: Path):
     # Root errors are invocation/setup errors; individual artifacts are evidence errors.
     candidates = entries(artifacts, MAX_ARTIFACTS)
     issues, ignored, records = [], [], {key: [] for key in expected}
+    remaining_receipts = MAX_RECEIPTS_TOTAL
     total_bytes = 0
 
     def issue(code, source, message, shard_id=None):
@@ -240,7 +257,9 @@ def check(manifest_path: Path, artifacts: Path):
         try:
             names = {p.name for p in entries(directory, 2)}
             require(names == {'receipt.json', 'report.xml'}, 'artifact must contain only receipt.json and report.xml')
-            rec = receipt(directory / 'receipt.json')
+            data = read_bytes(directory / 'receipt.json', min(MAX_JSON, remaining_receipts))
+            remaining_receipts -= len(data)
+            rec = parse_receipt(data)
             slot = rec['shard']
             require(rec['run'] == config['run'], 'workflow run mismatch')
             require(rec['commit'] == config['commit'], 'commit mismatch')

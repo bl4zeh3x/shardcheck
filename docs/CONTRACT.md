@@ -8,7 +8,7 @@ This is a consistency and coverage claim about the declared **report set**. It i
 
 ## Manifest and receipt schema
 
-JSON is UTF-8, maximum 1 MiB per file. Duplicate keys, nonfinite constants, unknown fields and incorrect types are rejected. Schema version is the integer 1, not a boolean. Run and shard identifiers are 1–128 ASCII characters matching `[A-Za-z0-9][A-Za-z0-9._/:-]*`. They are logical labels, never paths. Commit is a lowercase full 40- or 64-hex digest, compared exactly. Attempts are integers from 1 through 2^31-1. No meaning is inferred from run IDs or chronology.
+Manifests and receipts use UTF-8 JSON, with a maximum of 1 MiB per file and 16 MiB across receipt reads in one check. Duplicate keys, nonfinite constants, unknown fields and incorrect types are rejected. Schema version is the integer 1, not a boolean. Run and shard identifiers are 1–128 ASCII characters matching `[A-Za-z0-9][A-Za-z0-9._/:-]*`. They are logical labels, never paths. Commit is a lowercase full 40- or 64-hex digest, compared exactly. Attempts are integers from 1 through 2^31-1. The check uses the declared attempts exactly.
 
 The manifest has exactly `version`, `run`, `commit`, `shards`. There are 1–4096 distinct expected shards. Each shard has exactly `shard`, `attempt`, `allow_empty`, with an explicit boolean empty policy. The README contains a complete example.
 
@@ -46,7 +46,7 @@ UTF-8 XML, optionally with BOM. Root `testsuite` or `testsuites`. Suite nesting 
 
 Count outcomes from testcase child elements. An `error` outranks `failure`; repeated failure/error nodes count as one failed case. A case cannot combine skipped with failure/error. No failure/error/skipped child means a reported pass. Aggregate suite/root attributes `tests`, `failures`, `errors`, `skipped`, when supplied, must equal descendant-case counts. Tests with duplicate names are not deduplicated because repeated names can be legitimate.
 
-Other attributes and text are treated as metadata, not execution outcomes. Attribute-only result dialects, such as a producer using only `status="failed"`, are not supported. Do not pass such reports without a tested converter. Unknown elements and namespaces are rejected. DTD and entity declarations are prohibited. Built-in XML escapes are allowed. No XML external resources are fetched.
+Other attributes and text are treated as metadata. An attribute-only result dialect such as `status="failed"` needs a tested converter. Unknown and namespaced elements are rejected. Schema-location attributes are ignored. DTD and entity declarations are prohibited. Built-in XML escapes are allowed. No XML external resources are fetched.
 
 Limits are 16 MiB per selected report, 256 MiB cumulative selected report bytes, XML depth 64 and 1,000,000 testcase elements per report. Size checks precede allocation. Event parsing retains no testcase tree, but one bounded report byte buffer and decoded string are present during parsing. This is not constant-memory streaming from disk.
 

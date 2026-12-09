@@ -4,7 +4,7 @@
 
 Install the supplied wheel and run `python examples/demo.py`. The four scenarios are a complete initial run, the published issue's one-of-three shape, a missing required retry despite an older passing report, and valid explicit carry-forward. This reproduces the general failure mode in controlled data. It does not run Canary code or assert an unresolved Canary bug.
 
-The fuller `tests/fixtures.py` catalog and comparison harness reproduce malformed evidence and failing-test cases. `python benchmarks/compare.py` requires the optional evaluation dependencies described in REPRODUCING.md.
+The fuller `tests/fixtures.py` catalog and comparison harness reproduce malformed evidence and failing-test cases. See [reproduction instructions](REPRODUCING.md) for the comparison dependencies and output paths.
 
 ## GitHub Actions recipe
 
@@ -12,12 +12,11 @@ For the full hosted validation matrix, use [the GitHub Actions validation guide]
 
 The two YAML files show how to integrate the CLI. The separate [hosted validation workflow](HOSTED_VALIDATION.md) exercises the same attempt mapping and report intake.
 
-1. In your checkout, place the supplied wheel at `vendor/shardcheck-0.1.1-py3-none-any.whl`.
-2. Copy `examples/github-actions.yml` to `.github/workflows/shardcheck-demo.yml` and `examples/shard-job.yml` to `.github/workflows/shard-job.yml`. Keep the example Python/Node files available at their current paths.
-3. Manually dispatch the workflow. It runs three explicit jobs calling one reusable job. Replace the ten-case demonstration runner with your actual whole-shard command when adapting it.
-4. Each shard exposes its current `GITHUB_RUN_ATTEMPT` before testing, writes its JUnit, creates a receipt, and uploads a uniquely named artifact including run, shard and attempt. A test failure still allows evidence upload. Missing/incomplete reports remain invalid.
-5. The collector gets each job's attempt output through `needs`. GitHub documents that jobs outside a partial rerun retain outputs from their previous attempt. Thus a rerun of shard 3 should produce expected attempts `[1,1,2]`. Missing output causes manifest creation to fail. There is deliberately no fallback from available artifacts.
-6. Download matching artifacts into separate directories. `merge-multiple: false` matters because report filenames are identical. Check completeness, stage only selected reports, run your existing publisher on `publishable/*.xml`, then propagate a complete failing-test exit.
+1. Copy [the collector](../examples/github-actions.yml) to `.github/workflows/shardcheck-demo.yml` and [the reusable producer](../examples/shard-job.yml) to `.github/workflows/shard-job.yml`. Keep `examples/ci-shard.test.mjs` at its original path for the demonstration. Both workflows install the released wheel from GitHub with a SHA-256 pin. For offline runners, replace both install commands with `python -m pip install --no-index ./vendor/shardcheck-0.1.1-py3-none-any.whl` and supply the verified wheel.
+2. Manually dispatch the workflow. It runs three explicit jobs calling one reusable job. Replace the demonstration runner with your actual whole-shard command when adapting it.
+3. Each producer exposes its `GITHUB_RUN_ATTEMPT` before testing, writes JUnit, creates a receipt, and uploads a distinct run/shard/attempt artifact. A test failure still allows evidence upload. Cancellation or failure to create a receipt prevents upload.
+4. The collector builds expectations from explicit job bindings and `needs`. GitHub retains outputs for jobs outside a partial rerun, so a rerun of shard 3 can yield expected attempts `[1,1,2]`. Missing output or an attempt later than the collector's `GITHUB_RUN_ATTEMPT` fails manifest generation.
+5. Keep `merge-multiple: false` so files with identical names land in separate directories. Run the evidence gate, stage selected reports, run your existing publisher on `publishable/*.xml`, then propagate a complete failing-test exit.
 
 Explicit jobs avoid the ambiguity of a single shared matrix output, where multiple shards can overwrite one output name. Large matrices need a trusted per-slot metadata source or an explicit upstream execution plan. v0.1 does not solve that automatically. Run ID is assumed unique within the selected workflow/account scope; the CLI does not independently verify repository identity.
 

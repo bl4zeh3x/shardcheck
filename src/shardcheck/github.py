@@ -1,5 +1,13 @@
 """Offline adapter for a trusted GitHub Actions needs context."""
-from .core import Invalid, MAX_JSON, parse_json, require, validate_manifest
+from .core import Invalid, MAX_JSON, integer, parse_json, require, validate_manifest
+
+
+def attempt_number(raw):
+    if isinstance(raw, str) and 1 <= len(raw) <= 10 and raw.isascii() and raw.isdecimal():
+        value = int(raw)
+        if integer(value):
+            return value
+    return None
 
 
 def expected_manifest(bindings, env):
@@ -20,6 +28,8 @@ def expected_manifest(bindings, env):
     run, commit = env.get('GITHUB_RUN_ID'), env.get('GITHUB_SHA')
     require(run, 'GITHUB_RUN_ID is required')
     require(commit, 'GITHUB_SHA is required')
+    current = attempt_number(env.get('GITHUB_RUN_ATTEMPT'))
+    require('GITHUB_RUN_ATTEMPT' not in env or current is not None, 'invalid GITHUB_RUN_ATTEMPT')
     spec = dict(version=1, run=run, commit=commit, shards=[])
     for job, shard in mapping.items():
         record = needs.get(job)
@@ -27,10 +37,10 @@ def expected_manifest(bindings, env):
         result = record.get('result')
         require(result in ('success', 'failure'), f'job {job!r} has unusable result {result!r}')
         outputs = record.get('outputs')
-        attempt = outputs.get('attempt') if isinstance(outputs, dict) else None
-        require(isinstance(attempt, str) and 1 <= len(attempt) <= 10 and
-                attempt.isascii() and attempt.isdecimal(),
-                f'job {job!r} has no valid attempt output')
-        spec['shards'].append(dict(shard=shard, attempt=int(attempt), allow_empty=False))
+        attempt = attempt_number(outputs.get('attempt')) if isinstance(outputs, dict) else None
+        require(attempt is not None, f'job {job!r} has no valid attempt output')
+        require(current is None or attempt <= current,
+                f'job {job!r} reports attempt {attempt} after workflow attempt {current}')
+        spec['shards'].append(dict(shard=shard, attempt=attempt, allow_empty=False))
     validate_manifest(spec)
     return spec

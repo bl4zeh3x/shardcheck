@@ -27,7 +27,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
-      - run: python -m pip install --no-index vendor/shardcheck-0.1.1-py3-none-any.whl
+      - name: Install pinned ShardCheck
+        run: >-
+          python -m pip install --no-index
+          'shardcheck @ https://github.com/bl4zeh3x/shardcheck/releases/download/v0.1.1/shardcheck-0.1.1-py3-none-any.whl#sha256=cf622bb79c0ad7e6bef6dd0a39ef2318b66b273f599865f903ec95caa54a5b77'
       - id: identity
         run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Execute whole shard
@@ -37,13 +40,15 @@ jobs:
           mkdir report
           node --test --test-reporter=junit examples/ci-shard.test.mjs > report/report.xml
       - name: Bind metadata to report bytes
-        if: ${{ always() && steps.identity.outcome == 'success' }}
+        id: receipt
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         env:
           SHARD: ${{ inputs.shard }}
         run: |
+          test -s report/report.xml
           shardcheck receipt report/report.xml --run "$GITHUB_RUN_ID" --commit "$GITHUB_SHA" --shard "linux/$SHARD" --attempt "$GITHUB_RUN_ATTEMPT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: ${{ always() && steps.identity.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.receipt.outcome == 'success' }}
         with:
           name: shardcheck-${{ github.run_id }}-${{ inputs.shard }}-${{ github.run_attempt }}
           path: report/

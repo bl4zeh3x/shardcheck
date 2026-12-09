@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -5,8 +6,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from shardcheck.core import check
+from shardcheck import publisher
+from shardcheck.core import Invalid, check
 from fixtures import COMMIT, build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +49,6 @@ class IntegrationTests(unittest.TestCase):
             self.assertTrue(all(b'<failure' not in path.read_bytes() for path in reports))
 
     def test_publisher_rejects_incomplete_and_changed_reports(self):
-        from shardcheck.core import Invalid
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             manifest, artifacts = build(root, 'missing_retry')
@@ -64,6 +66,48 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaisesRegex(Invalid, 'report changed'):
                 prepare(result, artifacts, destination)
             self.assertFalse(destination.exists())
+    def test_stage_rejects_oversize_wrong_types_and_duplicate_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest, artifacts = build(root, 'complete')
+            payload = check(manifest, artifacts)
+            result, destination = root / 'result.json', root / 'publishable'
+            result.write_text(json.dumps(payload))
+            with patch.object(publisher, 'MAX_RESULT', 100):
+                with self.assertRaisesRegex(Invalid, 'byte limit'):
+                    prepare(result, artifacts, destination)
+            with patch.object(publisher, 'MAX_TOTAL', 1):
+                with self.assertRaisesRegex(Invalid, 'byte limit'):
+                    prepare(result, artifacts, destination)
+            for field, value in [('version', True), ('exit_code', False), ('expected_shards', 3.0)]:
+                with self.subTest(field=field):
+                    result.write_text(json.dumps(dict(payload, **{field: value})))
+                    with self.assertRaises(Invalid):
+                        prepare(result, artifacts, destination)
+            payload['verified'][1] = payload['verified'][0]
+            result.write_text(json.dumps(payload))
+            with self.assertRaisesRegex(Invalid, 'duplicate verified source'):
+                prepare(result, artifacts, destination)
+            self.assertFalse(destination.exists())
+
+    def test_concurrent_stage_has_one_writer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest, artifacts = build(root, 'complete')
+            result, destination = root / 'result.json', root / 'publishable'
+            result.write_text(json.dumps(check(manifest, artifacts)))
+
+            def stage_once():
+                try:
+                    prepare(result, artifacts, destination)
+                except FileExistsError:
+                    return False
+                return True
+
+            with ThreadPoolExecutor(max_workers=4) as executor:
+                outcomes = list(executor.map(lambda _: stage_once(), range(4)))
+            self.assertEqual(outcomes.count(True), 1)
+            self.assertEqual(len(list(destination.glob('*.xml'))), 3)
 
     def test_installed_stage_preserves_failing_reports_and_refuses_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:

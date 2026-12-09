@@ -18,10 +18,10 @@ Use a read-only token and a trusted workflow. Do not execute artifact contents. 
 | Duplicate/conflicting reports | Reject selection ambiguity | Both identical and differing duplicates tested |
 | Tampered bytes | SHA-256 match against caller-supplied receipt | Corrupted digest and post-check staging mutation tests |
 | XML entity expansion or external references | Expat DTD/entity callbacks reject declarations | Internal and external entity fixtures |
-| Unsupported XML silently parsed | Explicit structural allowlist, namespace rejection, counter reconciliation | Namespace regression and actual runner files |
-| Memory or I/O exhaustion | Pre-read size caps, bounded directory collection, aggregate bytes, depth and testcase caps | Boundary tests; no general CPU-time guarantee |
-| Path traversal and special files | No receipt-supplied paths; check path components, symlinks, regular-file mode | Symlink and FIFO tests |
-| Races | Same read buffer is hashed and parsed; staging rehashes before writing | Quiescent local input tree required; no hostile concurrent-writer guarantee |
+| Unsupported XML silently parsed | Explicit structural allowlist, rejection of namespaced elements, counter reconciliation | Namespace regression and actual runner files |
+| Memory or I/O exhaustion | Per-file and aggregate receipt/report limits, 16 MiB stage JSON limit, bounded directory count, XML depth and testcase caps | Boundary tests, including malformed receipts charged to the byte budget |
+| Path traversal and special files | Bound file type and size on the opened descriptor; request no final symlink following and nonblocking open where supported | Descriptor, symlink and FIFO regressions |
+| Races | Hash and parse the same read buffer, rehash before staging, and create the destination exclusively | Quiescent local input tree required and one staging writer per destination |
 | Misleading downstream publisher | Stage only verified selected reports, preserve failing exit | Obsolete failing report excluded in integration test |
 | Terminal injection | ASCII-safe rendering of identifiers, paths and errors | JSON uses escaping; report logs are not displayed |
 | Accidental modifications | check is read-only; receipt uses exclusive create | Byte-identical input test and overwrite refusal |
@@ -50,4 +50,4 @@ The adapter has no token or network dependency. The hosted validation workflow u
 
 ## rc3 report staging
 
-The installed CLI stages reports from a trusted check result into a directory that must not exist. It checks selected digests again and removes the directory on a validation or write failure. Use isolated CI directories with exclusive access and start the publisher only after staging succeeds.
+The installed CLI stages reports from a trusted check result into a directory that must not exist. It checks selected digests again and removes the directory after a handled validation or write error. A forced process termination can leave a partial destination. Start the publisher only after staging succeeds, and use a fresh workspace or destination for a retry.

@@ -25,6 +25,16 @@ class GitHubManifestTests(unittest.TestCase):
         manifest = self.make(dict(result='failure', outputs=dict(attempt='2')))
         self.assertEqual([1, 2], [row['attempt'] for row in manifest['shards']])
 
+    def test_workflow_attempt_bounds_job_outputs_without_rejecting_retained_jobs(self):
+        needs = dict(shard1=JOB, shard2=dict(result='failure', outputs=dict(attempt='2')))
+        env = dict(ENV, SHARDCHECK_NEEDS=json.dumps(needs), GITHUB_RUN_ATTEMPT='2')
+        manifest = expected_manifest(MAPPING, env)
+        self.assertEqual([1, 2], [row['attempt'] for row in manifest['shards']])
+        with self.assertRaisesRegex(Invalid, 'after workflow attempt 1'):
+            expected_manifest(MAPPING, dict(env, GITHUB_RUN_ATTEMPT='1'))
+        with self.assertRaisesRegex(Invalid, 'invalid GITHUB_RUN_ATTEMPT'):
+            expected_manifest(MAPPING, dict(env, GITHUB_RUN_ATTEMPT=''))
+
     def test_manifest_fails_closed_on_missing_cancelled_or_skipped_job(self):
         for record in (None, dict(JOB, result='cancelled'), dict(JOB, result='skipped')):
             with self.subTest(record=record), self.assertRaisesRegex(Invalid, 'shard2'):
