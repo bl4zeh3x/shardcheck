@@ -1,4 +1,5 @@
 name: ShardCheck private validation
+run-name: ShardCheck validation / ${{ inputs.scenario }}
 on:
   workflow_dispatch:
     inputs:
