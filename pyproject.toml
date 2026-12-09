@@ -4,11 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shardcheck"
-version = "0.1.0rc4"
+version = "0.1.0"
 description = "Check complete CI shard evidence before publishing JUnit results"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+
+[project.urls]
+Source = "https://github.com/bl4zeh3x/shardcheck"
+Issues = "https://github.com/bl4zeh3x/shardcheck/issues"
 
 [project.scripts]
 shardcheck = "shardcheck.cli:main"

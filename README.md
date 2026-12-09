@@ -4,23 +4,22 @@
 
 A report with 10 passing tests may represent one shard of a 30-test suite. ShardCheck checks the independently declared shard identities and required attempts, then reports evidence completeness separately from test outcomes.
 
-This is **0.1.0rc4**, an installable private evaluation candidate. Linux checks and an AI-assisted usability exercise are documented. Hosted GitHub Actions and Windows execution remain unverified.
+Release 0.1.0 covers independently declared shards, attempt selection, and publisher staging. The [hosted validation report](docs/HOSTED_VALIDATION.md) records the GitHub Actions cases exercised before release.
 
 ## Install and try
 
-Python 3.11+ is required. The runtime uses only the standard library. Tested locally on CPython 3.12.14 and Linux. Use a maintained Python build with an up-to-date Expat parser.
+Python 3.11+ is required. The runtime uses only the standard library. Tested on Linux with CPython 3.11, 3.12, and 3.13. Use a maintained Python build with an up-to-date Expat parser.
 
-From the unpacked candidate, without downloading runtime dependencies
+Download the wheel from [GitHub Releases](https://github.com/bl4zeh3x/shardcheck/releases). Install it from the directory where you saved it.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index dist/shardcheck-0.1.0rc4-py3-none-any.whl
+python -m pip install --no-index ./shardcheck-0.1.0-py3-none-any.whl
 shardcheck --version
-python examples/demo.py
 ```
 
-The demonstration creates temporary fixtures, calls the installed CLI, and checks four results.
+From the source checkout, run `python examples/demo.py`. It creates temporary fixtures and verifies four outcomes.
 
 ```text
 Complete initial run                         COMPLETE 3/3, exit 0
@@ -29,7 +28,7 @@ Required retry absent, old report present    INCOMPLETE 2/3, exit 2
 Retry arrives, other two shards reused       COMPLETE 3/3, exit 0
 ```
 
-The original rc1 demonstration output is in [evidence/demo.txt](evidence/demo.txt). This example remains compatible with rc2.
+For the live GitHub Actions evidence, see [hosted validation](docs/HOSTED_VALIDATION.md).
 
 ## Use with your reports
 
@@ -107,7 +106,4 @@ See [evaluation](docs/EVALUATION.md) for all outcomes, measured costs, counterev
 - [Sources and competitor scope](docs/RESEARCH.md)
 - [Maintenance and contributions](CONTRIBUTING.md)
 
-MIT license proposed for an eventual authorized public release. Authorship disclosure is in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-The [private validation guide](docs/PRIVATE_VALIDATION.md) covers the GitHub
-`needs` adapter, a copyable publisher integration and the hosted rerun matrix.
+ShardCheck is distributed under the [MIT license](LICENSE). Authorship is documented in [CONTRIBUTING.md](CONTRIBUTING.md).

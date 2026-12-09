@@ -1,5 +1,7 @@
 # Release evaluation — 0.1.0rc1
 
+This is the initial evaluation record. See [hosted validation](HOSTED_VALIDATION.md) for the later release evidence.
+
 **Recommendation — keep this candidate private for now.** The implementation meets the tested local contract and the performance targets. Public release is not yet justified as a validated product. The careful shell preflight matches the semantic suite and gives useful diagnostics. Hosted rerun behavior, independent usability and demand remain unverified.
 
 An explicitly experimental public preview could be considered after a hosted integration exercise and owner review, but it should make no superiority, production-readiness or adoption claims. For a small stable workflow, the shell solution may remain the better maintenance choice.

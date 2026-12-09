@@ -10,9 +10,9 @@ The fuller `tests/fixtures.py` catalog and comparison harness reproduce malforme
 
 For the full hosted validation matrix, use [the private validation guide](PRIVATE_VALIDATION.md).
 
-The two YAML files are a realistic **unexecuted hosted recipe**. The CLI integration is tested locally. Hosted results are pending.
+The two YAML files show how to integrate the CLI. The separate [hosted validation workflow](HOSTED_VALIDATION.md) exercises the same attempt mapping and report intake.
 
-1. In a private evaluation checkout, place the supplied wheel at `vendor/shardcheck-0.1.0rc4-py3-none-any.whl`.
+1. In a private evaluation checkout, place the supplied wheel at `vendor/shardcheck-0.1.0-py3-none-any.whl`.
 2. Copy `examples/github-actions.yml` to `.github/workflows/shardcheck-demo.yml` and `examples/shard-job.yml` to `.github/workflows/shard-job.yml`. Keep the example Python/Node files available at their current paths.
 3. After authorization for hosted use, manually dispatch the workflow. It runs three explicit jobs calling one reusable job. Replace the ten-case demonstration runner with your actual whole-shard command when adapting it.
 4. Each shard exposes its current `GITHUB_RUN_ATTEMPT` before testing, writes its JUnit, creates a receipt, and uploads a uniquely named artifact including run, shard and attempt. A test failure still allows evidence upload. Missing/incomplete reports remain invalid.
@@ -21,7 +21,7 @@ The two YAML files are a realistic **unexecuted hosted recipe**. The CLI integra
 
 Explicit jobs avoid the ambiguity of a single shared matrix output, where multiple shards can overwrite one output name. Large matrices need a trusted per-slot metadata source or an explicit upstream execution plan. v0.1 does not solve that automatically. Run ID is assumed unique within the selected workflow/account scope; the CLI does not independently verify repository identity.
 
-For a hosted partial-rerun exercise, rerun one shard job with dependents and inspect its newly produced attempt alongside retained outputs. For a missing-artifact exercise, withhold a shard's upload in a disposable branch. A collector-only rerun should keep all shard attempts at their original values. Validate all three exercises before depending on this recipe in production. No hosted results are claimed here.
+For a hosted partial-rerun exercise, rerun one shard job with dependents and inspect its newly produced attempt alongside retained outputs. For a missing-artifact exercise, withhold a shard's upload in a disposable branch. A collector-only rerun should keep all shard attempts at their original values. Run these exercises in your own workflow before using the check as a release gate.
 
 The recipe uses no write permission or repository publishing. If your existing publisher creates GitHub checks, its separate permissions must be reviewed by you. An artifact listing and downloaded content are not authenticated by ShardCheck. Supply them through your trusted CI mechanism.
 

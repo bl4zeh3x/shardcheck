@@ -33,21 +33,20 @@ Python's XML documentation advises checking the linked Expat version for denial-
 
 ## Known gaps
 
-- Hosted workflow execution and Windows and macOS remain unverified. See the release candidate for tested Python versions.
-- The recipe's GitHub retained-output behavior follows current documentation but has not been exercised in a hosted rerun.
+- Windows and macOS remain unverified. The [hosted validation report](HOSTED_VALIDATION.md) describes the tested GitHub Actions environment.
 - No hidden tests, independent security review, production artifacts or user trials.
 - Only a focused JUnit profile. Unsupported vendor extensions may reject otherwise useful reports.
 - No GitHub metadata authentication or automatic trusted attempt-map discovery.
 - No proof of test inventory, execution, coverage, test semantics or absence of malicious code.
 - Root setup errors use exit 3; invalid artifact data use exit 2. Both must fail the gate.
 
-Recommendation is private evaluation first. Security assertions must remain limited to the controls above.
+The checks above describe the tested security controls.
 
 ## rc2 GitHub adapter
 
 The adapter reads a trusted `needs` context passed as an environment variable, maps caller-declared jobs to shards, requires valid attempt outputs, and rejects cancelled or skipped producers. GitHub environment run and commit values are trusted. Passing context through environment data avoids inserting values into shell syntax. Keep the GitHub workflow and its dependencies trusted and give the collector read access only. A failure result can carry evidence and is still subject to receipt, XML and completeness checks.
 
-The adapter has no token or network dependency. The private evaluation workflow separately uses a read-only token to inventory artifacts and attempt jobs. This does not independently attest XML content, verify a job ran its entire suite, or resolve matrix job ID collisions. A job omitted from both `needs` and the declared mapping remains undetectable. Inventory is diagnostic, and a download failure leads to absent evidence or a failed workflow. Cancellation can stop the collector and prevent a verdict. Hosted workflow behavior remains unverified until the run matrix completes.
+The adapter has no token or network dependency. The private evaluation workflow separately uses a read-only token to inventory artifacts and attempt jobs. This does not independently attest XML content, verify a job ran its entire suite, or resolve matrix job ID collisions. A job omitted from both `needs` and the declared mapping remains undetectable. Inventory is diagnostic, and a download failure leads to absent evidence or a failed workflow. Cancellation can stop the collector and prevent a verdict.
 
 ## rc3 report staging
 

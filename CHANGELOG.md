@@ -24,3 +24,8 @@ Development corrections retained in local history and evidence include namespace
 
 - Reject oversized integer literals before converting them. Malformed JSON returns the documented setup or evidence error without a traceback.
 - Apply the same duplicate-key and nonfinite-number checks when reading a GitHub job context or staging result.
+
+## 0.1.0
+
+- Package the CLI, installable wheel, source distribution, integration example and documented evidence contract.
+- Verify complete, failing, missing, cancelled and rerun scenarios on GitHub Actions, including rejection of a stale passing report.

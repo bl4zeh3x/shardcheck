@@ -1,11 +1,11 @@
 # Run the private validation
 
-From the project checkout, install the rc4 wheel into a fresh environment. The wheel has no runtime dependencies.
+From the project checkout, install the release wheel into a fresh environment. The wheel has no runtime dependencies.
 
 ```bash
 python3 -m venv .venv-review
 . .venv-review/bin/activate
-python -m pip install --no-index /path/to/shardcheck-0.1.0rc4-py3-none-any.whl
+python -m pip install --no-index /path/to/shardcheck-0.1.0-py3-none-any.whl
 python examples/demo.py
 ```
 
