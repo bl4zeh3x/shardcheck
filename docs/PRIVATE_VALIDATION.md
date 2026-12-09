@@ -1,11 +1,11 @@
 # Run the private validation
 
-From the project checkout, install the rc2 wheel into a fresh environment. The wheel has no runtime dependencies.
+From the project checkout, install the rc3 wheel into a fresh environment. The wheel has no runtime dependencies.
 
 ```bash
 python3 -m venv .venv-review
 . .venv-review/bin/activate
-python -m pip install --no-index /path/to/shardcheck-0.1.0rc2-py3-none-any.whl
+python -m pip install --no-index /path/to/shardcheck-0.1.0rc3-py3-none-any.whl
 python examples/demo.py
 ```
 
@@ -28,7 +28,7 @@ run: |
   code=$?
   set -e
   if [ "$code" -ge 2 ]; then cat result.json; exit "$code"; fi
-  python examples/prepare_publisher.py result.json artifacts publishable
+  shardcheck stage result.json artifacts publishable
   # Invoke the existing publisher on publishable/*.xml here.
   exit "$code"
 ```
@@ -54,7 +54,7 @@ The comparison needs Node 24, Bash, jq, GNU coreutils and Python. It creates act
 
 ## Execute the hosted matrix
 
-The checked-in `.github/workflows/shardcheck-validation*.yml` files exercise the same producer on hosted Ubuntu. Place the exact history in a private repository, verify remaining included Actions minutes and zero permitted overage, and verify access before dispatch. Normal attempts use four jobs and three-day artifact retention. This isolated benchmark uses versioned action tags. Review and pin them to immutable commits before adapting it to a production workflow.
+The checked-in `.github/workflows/shardcheck-validation*.yml` files exercise the same producer on hosted Ubuntu. Place the exact history in a private repository, verify remaining included Actions minutes and zero permitted overage, and verify access before dispatch. Normal attempts use four jobs and three-day artifact retention. The workflow pins the referenced actions to immutable commits. Review those revisions before adapting it to a production workflow.
 
 | Operation | Expected result if GitHub retains outputs and artifacts |
 |---|---|

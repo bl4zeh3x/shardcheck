@@ -44,12 +44,12 @@ jobs:
       SHARDCHECK_NEEDS: ${{ toJSON(needs) }}
       SCENARIO: ${{ inputs.scenario }}
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - run: python3 -m pip install .
       - run: mkdir -p artifacts validation
-      - uses: actions/download-artifact@v4.3.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         id: download
         continue-on-error: true
         with:
@@ -66,7 +66,7 @@ jobs:
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > validation/jobs-at-collection.json
       - name: Compare validators and stage publisher input
         run: python3 examples/validation.py artifacts validation
-      - uses: actions/upload-artifact@v4.6.2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ always() }}
         with:
           name: validation-${{ github.run_id }}-${{ github.run_attempt }}
@@ -75,4 +75,15 @@ jobs:
           if-no-files-found: error
       - name: Preserve validator exit
         if: ${{ always() }}
-        run: exit "$(cat validation/exit-code)"
+        run: |
+          if [[ $(cat validation/download-outcome.txt 2>/dev/null) != success ]]; then
+            echo "Artifact download did not complete successfully" >&2
+            exit 3
+          fi
+          case "$(cat validation/exit-code 2>/dev/null)" in
+            0) exit 0 ;;
+            1) exit 1 ;;
+            2) exit 2 ;;
+            3) exit 3 ;;
+            *) echo "No validator exit recorded" >&2; exit 3 ;;
+          esac

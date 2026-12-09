@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from prepare_publisher import prepare
+from shardcheck.publisher import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARDS = [f'shard{i}=linux/{i}' for i in range(1, 4)]

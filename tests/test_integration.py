@@ -59,9 +59,32 @@ class IntegrationTests(unittest.TestCase):
             manifest, artifacts = build(root, 'complete')
             result = root / 'result.json'
             result.write_text(json.dumps(check(manifest, artifacts)))
-            (artifacts / 'shard-1/report.xml').write_text('<testsuite/>')
-            with self.assertRaises(Invalid):
-                prepare(result, artifacts, root / 'publishable')
+            (artifacts / 'shard-3/report.xml').write_text('<testsuite/>')
+            destination = root / 'publishable'
+            with self.assertRaisesRegex(Invalid, 'report changed'):
+                prepare(result, artifacts, destination)
+            self.assertFalse(destination.exists())
+
+    def test_installed_stage_preserves_failing_reports_and_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest, artifacts = build(root, 'reported_failure')
+            payload = check(manifest, artifacts)
+            self.assertEqual(payload['exit_code'], 1)
+            result = root / 'result.json'
+            result.write_text(json.dumps(payload))
+            destination = root / 'publishable'
+            args = [sys.executable, '-m', 'shardcheck', 'stage', str(result),
+                    str(artifacts), str(destination)]
+            stage = subprocess.run(args, capture_output=True, text=True)
+            self.assertEqual(stage.returncode, 0, stage.stderr)
+            before = {p.name: p.read_bytes() for p in destination.iterdir()}
+            self.assertEqual(len(before), 3)
+            self.assertTrue(any(b'<failure' in data for data in before.values()))
+            stage = subprocess.run(args, capture_output=True, text=True)
+            self.assertEqual(stage.returncode, 3, stage.stderr)
+            self.assertEqual(before, {p.name: p.read_bytes() for p in destination.iterdir()})
+
 
     def test_installed_module_demo(self):
         result = subprocess.run([sys.executable, str(ROOT / 'examples/demo.py')], capture_output=True, text=True)

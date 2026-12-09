@@ -4,7 +4,7 @@
 
 A report with 10 passing tests may represent one shard of a 30-test suite. ShardCheck checks the independently declared shard identities and required attempts, then reports evidence completeness separately from test outcomes.
 
-This is **0.1.0rc2**, an installable private evaluation candidate. Linux checks and an AI-assisted usability exercise are documented. Hosted GitHub Actions and Windows execution remain unverified.
+This is **0.1.0rc3**, an installable private evaluation candidate. Linux checks and an AI-assisted usability exercise are documented. Hosted GitHub Actions and Windows execution remain unverified.
 
 ## Install and try
 
@@ -15,7 +15,7 @@ From the unpacked candidate, without downloading runtime dependencies
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index dist/shardcheck-0.1.0rc2-py3-none-any.whl
+python -m pip install --no-index dist/shardcheck-0.1.0rc3-py3-none-any.whl
 shardcheck --version
 python examples/demo.py
 ```
@@ -80,15 +80,15 @@ Whole-shard reruns only. A rerun containing only failed tests must not be repres
 
 ## Keep your existing publisher
 
-Run ShardCheck as a required gate before the publisher. Use the supplied selection helper to pass only verified reports to that publisher. Otherwise the publisher may re-include ignored older attempts.
+Run ShardCheck as a required gate before the publisher. Use the installed staging command to pass only verified reports to that publisher. Otherwise the publisher may re-include ignored older attempts.
 
 ```bash
 # After check exits 0 or 1, retaining the exit code for the final CI status
-python examples/prepare_publisher.py result.json artifacts publishable
+shardcheck stage result.json artifacts publishable
 # Configure your existing publisher to read publishable/*.xml
 ```
 
-The helper rechecks report hashes before copying and rejects incomplete results. It writes only to a new destination directory. Do not publish after a helper failure. See [the integration guide](docs/INTEGRATION.md) for a runnable three-job recipe, missing-artifact and partial-rerun exercises, and authorization boundaries.
+The staging command rechecks report hashes and rejects incomplete results. It requires a new destination directory and removes partial output on failure. Use the staged reports only after the command succeeds. See [the integration guide](docs/INTEGRATION.md) for a runnable three-job recipe, missing-artifact and partial-rerun exercises, and authorization boundaries.
 
 ## Does it add value?
 
@@ -109,5 +109,5 @@ See [evaluation](docs/EVALUATION.md) for all outcomes, measured costs, counterev
 
 MIT license proposed for an eventual authorized public release. Authorship disclosure is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The rc2 [private validation guide](docs/PRIVATE_VALIDATION.md) covers the GitHub
+The [private validation guide](docs/PRIVATE_VALIDATION.md) covers the GitHub
 `needs` adapter, a copyable publisher integration and the hosted rerun matrix.

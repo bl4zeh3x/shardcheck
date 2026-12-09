@@ -8,6 +8,7 @@ import sys
 from . import __version__
 from .core import Invalid, check, make_receipt, no_links
 from .github import expected_manifest
+from .publisher import prepare
 
 
 class Parser(argparse.ArgumentParser):
@@ -33,6 +34,10 @@ def main(argv=None):
     github = sub.add_parser('github-manifest', help='Build a manifest from GitHub Actions job outputs')
     github.add_argument('manifest', type=Path)
     github.add_argument('--shard', action='append', required=True, metavar='JOB=SHARD')
+    stage = sub.add_parser('stage', help='Copy only verified JUnit reports to a new directory')
+    stage.add_argument('result', type=Path, help='Trusted JSON output from check --json')
+    stage.add_argument('artifacts', type=Path)
+    stage.add_argument('destination', type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == 'github-manifest':
@@ -48,6 +53,10 @@ def main(argv=None):
             with dest.open('x', encoding='utf-8') as output:
                 output.write(json.dumps(rec, sort_keys=True, indent=2) + '\n')
             print('Receipt created. Metadata is caller-supplied, not authenticated.')
+            return 0
+        if args.command == 'stage':
+            prepare(args.result, args.artifacts, args.destination)
+            print('Selected reports staged in ' + ascii(str(args.destination)))
             return 0
         result = check(args.manifest, args.artifacts)
     except (Invalid, OSError) as error:
