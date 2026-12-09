@@ -48,7 +48,7 @@ jobs:
           if [[ "$SHARD" == 3 ]]; then
             case "$SCENARIO" in
               missing) exit 0 ;;
-              stale) if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then exit 7; fi ;;
+              stale|stale-passing) if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then exit 7; fi ;;
               wrong-run) run=synthetic-wrong-run ;;
               wrong-commit) commit=$(printf '%040d' 0) ;;
             esac
@@ -61,3 +61,6 @@ jobs:
           path: report/
           retention-days: 3
           if-no-files-found: error
+      - name: Fail after uploading a passing report
+        if: ${{ inputs.shard == 3 && inputs.scenario == 'stale-passing' && github.run_attempt == 1 }}
+        run: exit 7

@@ -64,6 +64,7 @@ The checked-in `.github/workflows/shardcheck-validation*.yml` files exercise the
 | Dispatch `missing` | Shard 3 succeeds with no upload, collector exit 2 |
 | Dispatch `repair`, then re-run failed jobs | First collector exit 1. Then shard 3 and collector rerun. Retain shard 1 and 2 evidence and use the new shard 3 report, exit 0 |
 | Dispatch `stale`, then re-run failed jobs | First collector exit 1. The next shard 3 job runs but exits before uploading its new receipt, collector exit 2 despite the old report |
+| Dispatch `stale-passing`, then re-run failed jobs | Shard 3 fails after uploading a passing report in attempt 1. On attempt 2 it exits before uploading the required receipt. The collector must reject the stale passing report and exit 2 |
 | Dispatch `producer-failed` | Shard 3 fails before report creation, collector exit 2 if attempt output survives, otherwise exit 3 |
 | Dispatch `wrong-run` and `wrong-commit` | Real upload of deliberately mislabeled input, collector exit 2. This tests rejection of simulated provenance mismatches |
 | Dispatch `cancel`. Cancel the run when shard 3 is waiting in its producer | Record actual job and collector conclusions. The run must never be recorded as a passing gate. The collector may be cancelled too and may produce no validator result |

@@ -66,9 +66,10 @@ if __name__ == '__main__':
         'wrong-commit': {2}, 'producer-failed': {2, 3}, 'cancel': {2, 3},
         'repair': {1} if attempt == 1 else {0},
         'stale': {1} if attempt == 1 else {2},
+        'stale-passing': {0} if attempt == 1 else {2},
     }[scenario]
     expected_attempts = [attempt] * 3
-    if scenario in ('repair', 'stale') and attempt > 1:
+    if scenario in ('repair', 'stale', 'stale-passing') and attempt > 1:
         expected_attempts = [1, 1, attempt]
     manifest = output / 'expected.json'
     observed_attempts = ([row['attempt'] for row in json.loads(manifest.read_text())['shards']]
