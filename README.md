@@ -4,7 +4,7 @@
 
 A report with 10 passing tests may represent one shard of a 30-test suite. ShardCheck checks the independently declared shard identities and required attempts, then reports evidence completeness separately from test outcomes.
 
-Release 0.1.0 covers independently declared shards, attempt selection, and publisher staging. The [hosted validation report](docs/HOSTED_VALIDATION.md) records the GitHub Actions cases exercised before release.
+ShardCheck supports independently declared shards, attempt selection, and publisher staging. The [hosted validation report](docs/HOSTED_VALIDATION.md) records the GitHub Actions cases exercised before release.
 
 ## Install and try
 
@@ -15,7 +15,7 @@ Download the wheel from [GitHub Releases](https://github.com/bl4zeh3x/shardcheck
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index ./shardcheck-0.1.0-py3-none-any.whl
+python -m pip install --no-index ./shardcheck-0.1.1-py3-none-any.whl
 shardcheck --version
 ```
 
@@ -104,6 +104,5 @@ See [evaluation](docs/EVALUATION.md) for all outcomes, measured costs, counterev
 - [Security and reliability review](docs/SECURITY.md)
 - [Reproduce tests, comparisons and builds](docs/REPRODUCING.md)
 - [Sources and competitor scope](docs/RESEARCH.md)
-- [Maintenance and contributions](CONTRIBUTING.md)
 
-ShardCheck is distributed under the [MIT license](LICENSE). Authorship is documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+ShardCheck is distributed under the [MIT license](LICENSE).

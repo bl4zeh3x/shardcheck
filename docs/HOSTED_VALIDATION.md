@@ -1,6 +1,6 @@
 # Hosted validation
 
-On 9 December 2026, ten controlled GitHub Actions runs produced fourteen verified attempts on hosted Ubuntu. ShardCheck and the shell preflight matched the expected validator result in every attempt. The workflows generated JUnit reports with Node using test fixtures. Repository links require access while the repository is private.
+On 9 December 2026, ten controlled GitHub Actions runs produced fourteen verified attempts on hosted Ubuntu. ShardCheck and the shell preflight matched the expected validator result in every attempt. The workflows generated JUnit reports with Node using test fixtures.
 
 | Scenario | Attempt | Required shard attempts | Both validators | Workflow |
 |---|---:|---|---:|---|
@@ -27,6 +27,6 @@ In the partial reruns, the GitHub jobs endpoint listed retained shards under the
 
 The wrong-run and wrong-commit cases use deliberately mislabeled receipts uploaded by the hosted workflow. The cancellation case used GitHub cancellation during a running producer. Its collector rejected the cancelled producer and the workflow concluded cancelled.
 
-These are controlled integration results. The shell check matched the CLI on correctness in this matrix. ShardCheck packages manifest creation, structured diagnostics, and publisher staging in one CLI. Usage in production and adoption by independent teams remain unmeasured. See the [trust boundary](SECURITY.md) and the [workflow and reproduction steps](PRIVATE_VALIDATION.md).
+These are controlled integration results. The shell check matched the CLI on correctness in this matrix. ShardCheck packages manifest creation, structured diagnostics, and publisher staging in one CLI. Usage in production and adoption by independent teams remain unmeasured. See the [trust boundary](SECURITY.md) and the [workflow and reproduction steps](GITHUB_ACTIONS_VALIDATION.md).
 
 The first nine runs used commit `1e49053`. The stale-passing run used commit `c00732a`, which added that scenario without changing the validator implementation.

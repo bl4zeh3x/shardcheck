@@ -8,7 +8,7 @@ Trust the manifest's expected shard set, run, full commit, per-shard attempt and
 
 A SHA-256 digest binds a receipt to report bytes for consistency. Anyone able to replace both can forge a passing result. There are no signatures, attestations, credentials, GitHub API calls or execution proofs. A malicious test can fabricate valid JUnit. A mistaken manifest can omit a shard. A subset rerun can masquerade as a whole shard if trusted orchestration labels it incorrectly. These are outside the guarantee.
 
-Use a read-only token and a trusted workflow. Do not execute artifact contents. This sample uses manual workflow_dispatch in a private checkout; it does not recommend privilege escalation through pull_request_target or running untrusted checkout code with secrets. Pin reviewed action revisions before production use. Make the evidence check a required status check so that cancellation or skipping cannot appear as success.
+Use a read-only token and a trusted workflow. Do not execute artifact contents. This sample uses manual workflow_dispatch in a controlled checkout; it does not recommend privilege escalation through pull_request_target or running untrusted checkout code with secrets. Pin reviewed action revisions before production use. Make the evidence check a required status check so that cancellation or skipping cannot appear as success.
 
 ## Controls and checks
 
@@ -46,7 +46,7 @@ The checks above describe the tested security controls.
 
 The adapter reads a trusted `needs` context passed as an environment variable, maps caller-declared jobs to shards, requires valid attempt outputs, and rejects cancelled or skipped producers. GitHub environment run and commit values are trusted. Passing context through environment data avoids inserting values into shell syntax. Keep the GitHub workflow and its dependencies trusted and give the collector read access only. A failure result can carry evidence and is still subject to receipt, XML and completeness checks.
 
-The adapter has no token or network dependency. The private evaluation workflow separately uses a read-only token to inventory artifacts and attempt jobs. This does not independently attest XML content, verify a job ran its entire suite, or resolve matrix job ID collisions. A job omitted from both `needs` and the declared mapping remains undetectable. Inventory is diagnostic, and a download failure leads to absent evidence or a failed workflow. Cancellation can stop the collector and prevent a verdict.
+The adapter has no token or network dependency. The hosted validation workflow uses a read-only token to inventory artifacts and attempt jobs. This does not independently attest XML content, verify a job ran its entire suite, or resolve matrix job ID collisions. A job omitted from both `needs` and the declared mapping remains undetectable. Inventory is diagnostic, and a download failure leads to absent evidence or a failed workflow. Cancellation can stop the collector and prevent a verdict.
 
 ## rc3 report staging
 

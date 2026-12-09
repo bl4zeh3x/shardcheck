@@ -1,11 +1,11 @@
-# Run the private validation
+# Reproduce the GitHub Actions validation
 
 From the project checkout, install the release wheel into a fresh environment. The wheel has no runtime dependencies.
 
 ```bash
 python3 -m venv .venv-review
 . .venv-review/bin/activate
-python -m pip install --no-index /path/to/shardcheck-0.1.0-py3-none-any.whl
+python -m pip install --no-index /path/to/shardcheck-0.1.1-py3-none-any.whl
 python examples/demo.py
 ```
 
@@ -54,7 +54,7 @@ The comparison needs Node 24, Bash, jq, GNU coreutils and Python. It creates act
 
 ## Execute the hosted matrix
 
-The checked-in `.github/workflows/shardcheck-validation*.yml` files exercise the same producer on hosted Ubuntu. Place the exact history in a private repository, verify remaining included Actions minutes and zero permitted overage, and verify access before dispatch. Normal attempts use four jobs and three-day artifact retention. The workflow pins the referenced actions to immutable commits. Review those revisions before adapting it to a production workflow.
+The checked-in `.github/workflows/shardcheck-validation*.yml` files exercise the same producer on hosted Ubuntu. Use a GitHub repository with Actions enabled and dispatch the workflow from the commit under test. Normal attempts use four jobs and three-day artifact retention. The workflow pins the referenced actions to immutable commits. Review those revisions before adapting it to a production workflow.
 
 | Operation | Expected result if GitHub retains outputs and artifacts |
 |---|---|

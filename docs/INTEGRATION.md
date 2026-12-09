@@ -8,13 +8,13 @@ The fuller `tests/fixtures.py` catalog and comparison harness reproduce malforme
 
 ## GitHub Actions recipe
 
-For the full hosted validation matrix, use [the private validation guide](PRIVATE_VALIDATION.md).
+For the full hosted validation matrix, use [the GitHub Actions validation guide](GITHUB_ACTIONS_VALIDATION.md).
 
 The two YAML files show how to integrate the CLI. The separate [hosted validation workflow](HOSTED_VALIDATION.md) exercises the same attempt mapping and report intake.
 
-1. In a private evaluation checkout, place the supplied wheel at `vendor/shardcheck-0.1.0-py3-none-any.whl`.
+1. In your checkout, place the supplied wheel at `vendor/shardcheck-0.1.1-py3-none-any.whl`.
 2. Copy `examples/github-actions.yml` to `.github/workflows/shardcheck-demo.yml` and `examples/shard-job.yml` to `.github/workflows/shard-job.yml`. Keep the example Python/Node files available at their current paths.
-3. After authorization for hosted use, manually dispatch the workflow. It runs three explicit jobs calling one reusable job. Replace the ten-case demonstration runner with your actual whole-shard command when adapting it.
+3. Manually dispatch the workflow. It runs three explicit jobs calling one reusable job. Replace the ten-case demonstration runner with your actual whole-shard command when adapting it.
 4. Each shard exposes its current `GITHUB_RUN_ATTEMPT` before testing, writes its JUnit, creates a receipt, and uploads a uniquely named artifact including run, shard and attempt. A test failure still allows evidence upload. Missing/incomplete reports remain invalid.
 5. The collector gets each job's attempt output through `needs`. GitHub documents that jobs outside a partial rerun retain outputs from their previous attempt. Thus a rerun of shard 3 should produce expected attempts `[1,1,2]`. Missing output causes manifest creation to fail. There is deliberately no fallback from available artifacts.
 6. Download matching artifacts into separate directories. `merge-multiple: false` matters because report filenames are identical. Check completeness, stage only selected reports, run your existing publisher on `publishable/*.xml`, then propagate a complete failing-test exit.

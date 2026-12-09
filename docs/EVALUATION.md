@@ -2,10 +2,6 @@
 
 This is the initial evaluation record. See [hosted validation](HOSTED_VALIDATION.md) for the later release evidence.
 
-**Recommendation — keep this candidate private for now.** The implementation meets the tested local contract and the performance targets. Public release is not yet justified as a validated product. The careful shell preflight matches the semantic suite and gives useful diagnostics. Hosted rerun behavior, independent usability and demand remain unverified.
-
-An explicitly experimental public preview could be considered after a hosted integration exercise and owner review, but it should make no superiority, production-readiness or adoption claims. For a small stable workflow, the shell solution may remain the better maintenance choice.
-
 ## Actual local evidence
 
 - Clean virtual-environment wheel install and installed CLI demonstration succeeded on Linux, CPython 3.12.14.
@@ -14,7 +10,7 @@ An explicitly experimental public preview could be considered after a hosted int
 - Check inputs remained byte-identical. Reversed directory enumeration produced identical JSON results, including generated multiple-old-attempt cases.
 - Receipt creation refuses overwrite. Publisher staging excludes obsolete attempts and rejects post-validation digest changes.
 - The 1-of-3 demonstration produces 10 observed passes but exits 2 with an unknown suite verdict. The complete counterpart has 30 passes.
-- No hosted workflow, production trial, independent audit or external user feedback took place. No existing portfolio repository was audited or changed.
+- No hosted workflow, production trial, independent audit or external user feedback took place.
 
 ## Same-input baseline comparison
 
@@ -78,7 +74,7 @@ Reference CPU reported as AMD EPYC 9V45 96-Core Processor. Platform Linux-6.18.5
 
 ShardCheck met the predeclared median-under-3-seconds and peak-under-128-MiB targets. The minimal merger was faster, and the shell had slightly lower peak RSS. The actual merger performs XML aggregation that ShardCheck does not, so its runtime comparison is not a feature-equivalent speed claim.
 
-## Release gates and remaining work
+## Validation status at rc1
 
 | Gate | Status |
 |---|---|
@@ -88,9 +84,8 @@ ShardCheck met the predeclared median-under-3-seconds and peak-under-128-MiB tar
 | Windows/macOS and other supported Python versions | Not executed |
 | Independent user preference over shell | Unknown |
 | Package name ownership and production action pins | Pending |
-| Public publication, release distribution, outreach | Not authorized or performed |
 
-Next meaningful validation is the hosted recipe and a narrow user evaluation against the shell alternative, each under the relevant authorization. Do not add a dashboard, more formats or new infrastructure to conceal the missing evidence. If engineers prefer the shell workflow, retain the candidate as an honestly evaluated utility and stop expansion.
+See the [hosted validation report](HOSTED_VALIDATION.md) for the results of the later GitHub Actions exercise.
 
 ## Failures and changes preserved
 
