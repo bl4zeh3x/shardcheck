@@ -1,0 +1,1366 @@
+{
+  "installed_unittest_methods": {
+    "3.11.18": 40,
+    "3.12.16": 40,
+    "3.13.5": 40
+  },
+  "original_contract_cases": 29,
+  "identical_stable_json_cases": 29,
+  "generated_selection_cases": 128,
+  "node_integration": {
+    "node": "v24.22.3",
+    "origin": "Local Node JUnit generation with simulated GitHub needs, artifact availability and rerun metadata",
+    "rows": [
+      {
+        "scenario": "success",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 0,
+        "codes": {
+          "shardcheck": 0,
+          "shell": 0
+        },
+        "published": [
+          "0000.xml",
+          "0001.xml",
+          "0002.xml"
+        ]
+      },
+      {
+        "scenario": "failing",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 1,
+        "codes": {
+          "shardcheck": 1,
+          "shell": 1
+        },
+        "published": [
+          "0000.xml",
+          "0001.xml",
+          "0002.xml"
+        ]
+      },
+      {
+        "scenario": "missing",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1"
+        ],
+        "expected_code": 2,
+        "codes": {
+          "shardcheck": 2,
+          "shell": 2
+        },
+        "published": []
+      },
+      {
+        "scenario": "repair",
+        "attempt": 2,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1",
+          "shardcheck-345-3-2"
+        ],
+        "expected_code": 0,
+        "codes": {
+          "shardcheck": 0,
+          "shell": 0
+        },
+        "published": [
+          "0000.xml",
+          "0001.xml",
+          "0002.xml"
+        ]
+      },
+      {
+        "scenario": "stale",
+        "attempt": 2,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 2,
+        "codes": {
+          "shardcheck": 2,
+          "shell": 2
+        },
+        "published": []
+      },
+      {
+        "scenario": "stale-passing",
+        "attempt": 2,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 2,
+        "codes": {
+          "shardcheck": 2,
+          "shell": 2
+        },
+        "published": []
+      },
+      {
+        "scenario": "full-rerun",
+        "attempt": 2,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-1-2",
+          "shardcheck-345-2-1",
+          "shardcheck-345-2-2",
+          "shardcheck-345-3-1",
+          "shardcheck-345-3-2"
+        ],
+        "expected_code": 0,
+        "codes": {
+          "shardcheck": 0,
+          "shell": 0
+        },
+        "published": [
+          "0000.xml",
+          "0001.xml",
+          "0002.xml"
+        ]
+      },
+      {
+        "scenario": "collector-only",
+        "attempt": 2,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 0,
+        "codes": {
+          "shardcheck": 0,
+          "shell": 0
+        },
+        "published": [
+          "0000.xml",
+          "0001.xml",
+          "0002.xml"
+        ]
+      },
+      {
+        "scenario": "wrong-run",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 2,
+        "codes": {
+          "shardcheck": 2,
+          "shell": 2
+        },
+        "published": []
+      },
+      {
+        "scenario": "wrong-commit",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 2,
+        "codes": {
+          "shardcheck": 2,
+          "shell": 2
+        },
+        "published": []
+      },
+      {
+        "scenario": "producer-failed",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1"
+        ],
+        "expected_code": 2,
+        "codes": {
+          "shardcheck": 2,
+          "shell": 2
+        },
+        "published": []
+      },
+      {
+        "scenario": "producer-cancelled",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1"
+        ],
+        "expected_code": 3,
+        "codes": {
+          "shardcheck": 3,
+          "shell": 3
+        },
+        "published": []
+      },
+      {
+        "scenario": "missing-output",
+        "attempt": 1,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 3,
+        "codes": {
+          "shardcheck": 3,
+          "shell": 3
+        },
+        "published": []
+      },
+      {
+        "scenario": "future-output",
+        "attempt": 2,
+        "artifact_names": [
+          "shardcheck-345-1-1",
+          "shardcheck-345-2-1",
+          "shardcheck-345-3-1"
+        ],
+        "expected_code": 3,
+        "codes": {
+          "shardcheck": 3,
+          "shell": 3
+        },
+        "published": []
+      }
+    ]
+  },
+  "exevra": {
+    "version": "0.4.3",
+    "outcomes": [
+      {
+        "case": "complete",
+        "expected_exits": [
+          0,
+          0
+        ],
+        "observed_exits": [
+          0,
+          0
+        ],
+        "shardcheck": {
+          "complete": true,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 3,
+            "skipped": 0,
+            "tests": 3
+          },
+          "exit_code": 0,
+          "expected_shards": 3,
+          "ignored": [],
+          "issues": [],
+          "verdict": "passed",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "95fd2c4e9074f8f0143f2e84f8cb4de72fd2519e0ef4dc0378b4e1b4453b174a",
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "verified_shards": 3,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "passed",
+          "findings": [],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-3",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "missing",
+        "expected_exits": [
+          2,
+          1
+        ],
+        "observed_exits": [
+          2,
+          1
+        ],
+        "shardcheck": {
+          "complete": false,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 2,
+            "skipped": 0,
+            "tests": 2
+          },
+          "exit_code": 2,
+          "expected_shards": 3,
+          "ignored": [],
+          "issues": [
+            {
+              "code": "missing",
+              "message": "expected exactly one artifact for attempt 1, found 0",
+              "shard": "shard-3",
+              "source": null
+            }
+          ],
+          "verdict": "unknown",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            }
+          ],
+          "verified_shards": 2,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "blocked",
+          "findings": [
+            {
+              "code": "SHARD_MISSING",
+              "severity": "error",
+              "message": "Required shard artifact directory is missing: exevra-artifacts/shard-3",
+              "remediation": "Download every configured shard artifact before aggregating reports."
+            }
+          ],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "partial_rerun",
+        "expected_exits": [
+          0,
+          0
+        ],
+        "observed_exits": [
+          0,
+          0
+        ],
+        "shardcheck": {
+          "complete": true,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 3,
+            "skipped": 0,
+            "tests": 3
+          },
+          "exit_code": 0,
+          "expected_shards": 3,
+          "ignored": [
+            {
+              "attempt": 1,
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "issues": [],
+          "verdict": "passed",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            },
+            {
+              "attempt": 2,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "95fd2c4e9074f8f0143f2e84f8cb4de72fd2519e0ef4dc0378b4e1b4453b174a",
+              "shard": "shard-3",
+              "source": "shard-3-retry"
+            }
+          ],
+          "verified_shards": 3,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "passed",
+          "findings": [],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-3",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "old_report_in_expected_slot",
+        "expected_exits": [
+          2,
+          0
+        ],
+        "observed_exits": [
+          2,
+          0
+        ],
+        "shardcheck": {
+          "complete": false,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 2,
+            "skipped": 0,
+            "tests": 2
+          },
+          "exit_code": 2,
+          "expected_shards": 3,
+          "ignored": [
+            {
+              "attempt": 1,
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "issues": [
+            {
+              "code": "missing",
+              "message": "expected exactly one artifact for attempt 2, found 0",
+              "shard": "shard-3",
+              "source": null
+            }
+          ],
+          "verdict": "unknown",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            }
+          ],
+          "verified_shards": 2,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "passed",
+          "findings": [],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-3",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "missing_retry_with_attempt_aware_collection",
+        "expected_exits": [
+          2,
+          1
+        ],
+        "observed_exits": [
+          2,
+          1
+        ],
+        "shardcheck": {
+          "complete": false,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 2,
+            "skipped": 0,
+            "tests": 2
+          },
+          "exit_code": 2,
+          "expected_shards": 3,
+          "ignored": [
+            {
+              "attempt": 1,
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "issues": [
+            {
+              "code": "missing",
+              "message": "expected exactly one artifact for attempt 2, found 0",
+              "shard": "shard-3",
+              "source": null
+            }
+          ],
+          "verdict": "unknown",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            }
+          ],
+          "verified_shards": 2,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "blocked",
+          "findings": [
+            {
+              "code": "SHARD_MISSING",
+              "severity": "error",
+              "message": "Required shard artifact directory is missing: exevra-artifacts/shard-3",
+              "remediation": "Download every configured shard artifact before aggregating reports."
+            }
+          ],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "wrong_run",
+        "expected_exits": [
+          2,
+          0
+        ],
+        "observed_exits": [
+          2,
+          0
+        ],
+        "shardcheck": {
+          "complete": false,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 2,
+            "skipped": 0,
+            "tests": 2
+          },
+          "exit_code": 2,
+          "expected_shards": 3,
+          "ignored": [],
+          "issues": [
+            {
+              "code": "missing",
+              "message": "expected exactly one artifact for attempt 1, found 0",
+              "shard": "shard-3",
+              "source": null
+            },
+            {
+              "code": "invalid_artifact",
+              "message": "workflow run mismatch",
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "verdict": "unknown",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            }
+          ],
+          "verified_shards": 2,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "passed",
+          "findings": [],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-3",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "changed_bytes",
+        "expected_exits": [
+          2,
+          0
+        ],
+        "observed_exits": [
+          2,
+          0
+        ],
+        "shardcheck": {
+          "complete": false,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 2,
+            "skipped": 0,
+            "tests": 2
+          },
+          "exit_code": 2,
+          "expected_shards": 3,
+          "ignored": [],
+          "issues": [
+            {
+              "code": "invalid_report",
+              "message": "report sha256 mismatch",
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "verdict": "unknown",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            }
+          ],
+          "verified_shards": 2,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "passed",
+          "findings": [],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-3",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "skipped_shard",
+        "expected_exits": [
+          0,
+          1
+        ],
+        "observed_exits": [
+          0,
+          1
+        ],
+        "shardcheck": {
+          "complete": true,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 2,
+            "skipped": 1,
+            "tests": 3
+          },
+          "exit_code": 0,
+          "expected_shards": 3,
+          "ignored": [],
+          "issues": [],
+          "verdict": "passed",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 0,
+                "skipped": 1,
+                "tests": 1
+              },
+              "sha256": "0e5e0a4de52cbff3e859d5b3c94f4dad480405292edea60730e028e0a3ab8a79",
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "verified_shards": 3,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "blocked",
+          "findings": [
+            {
+              "code": "SHARD_NO_TESTS_EXECUTED",
+              "severity": "error",
+              "message": "Shard executed no non-skipped tests: shard-3",
+              "remediation": "Check test discovery and the shard's uploaded JUnit reports."
+            }
+          ],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-3",
+              "executed": 0,
+              "skipped": 1
+            }
+          ]
+        }
+      },
+      {
+        "case": "changed_test_identity",
+        "expected_exits": [
+          0,
+          1
+        ],
+        "observed_exits": [
+          0,
+          1
+        ],
+        "shardcheck": {
+          "complete": true,
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 3,
+            "skipped": 0,
+            "tests": 3
+          },
+          "exit_code": 0,
+          "expected_shards": 3,
+          "ignored": [],
+          "issues": [],
+          "verdict": "passed",
+          "verified": [
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "57745b3230381ffb4784d6ef2c92fa17af312597972a2911b3e6242416e8735c",
+              "shard": "shard-1",
+              "source": "shard-1"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "76ee3c58cba9db8d48244ccd83035dd531239580870290ddfda4bc8dae7acffb",
+              "shard": "shard-2",
+              "source": "shard-2"
+            },
+            {
+              "attempt": 1,
+              "counts": {
+                "errors": 0,
+                "failures": 0,
+                "passed": 1,
+                "skipped": 0,
+                "tests": 1
+              },
+              "sha256": "d6f2b6ee9488c3357250f72f232e8cd5fb1f5535698544b57b0779d0efc07d47",
+              "shard": "shard-3",
+              "source": "shard-3"
+            }
+          ],
+          "verified_shards": 3,
+          "version": 1
+        },
+        "exevra": {
+          "outcome": "blocked",
+          "findings": [
+            {
+              "code": "TEST_IDENTITIES_CHANGED",
+              "severity": "error",
+              "message": "Test identities changed in suite shard-3.",
+              "remediation": "Review the suite's test identities and update the baseline if the change is intended.",
+              "suite": "shard-3",
+              "baseExecuted": 1,
+              "headExecuted": 1,
+              "missingTestCount": 1,
+              "addedTestCount": 1
+            }
+          ],
+          "notices": [
+            "Changed-file comparison is unavailable for aggregate checks."
+          ],
+          "suites": [
+            {
+              "name": "shard-1",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-2",
+              "executed": 1,
+              "skipped": 0
+            },
+            {
+              "name": "shard-3",
+              "executed": 1,
+              "skipped": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "performance": {
+    "branch": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "shards": 64,
+      "testcases": 100000,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "methodology": "Three interleaved warm-cache CLI invocations per tool. Linux getrusage(RUSAGE_CHILDREN) high-water RSS from a fresh measurement subprocess, not sum of simultaneous child RSS. Fixture generation excluded. Shared container, no isolated CPU allocation.",
+      "inputs_unchanged": true,
+      "summary": {
+        "shardcheck": {
+          "median_seconds": 0.1383240540000088,
+          "max_peak_rss_mib": 10.375,
+          "all_exit_zero": true
+        },
+        "junitparser_merge": {
+          "median_seconds": 6.225743001000012,
+          "max_peak_rss_mib": 49.92578125,
+          "all_exit_zero": true
+        },
+        "merge_model": {
+          "median_seconds": 0.11291707299994869,
+          "max_peak_rss_mib": 10.5,
+          "all_exit_zero": true
+        },
+        "shell_preflight": {
+          "median_seconds": 3.396015394000017,
+          "max_peak_rss_mib": 10.0,
+          "all_exit_zero": true
+        }
+      },
+      "observations": [
+        {
+          "tool": "shardcheck",
+          "repeat": 1,
+          "seconds": 0.1435161680000192,
+          "peak_rss_kib": 10624,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "junitparser_merge",
+          "repeat": 1,
+          "seconds": 6.225743001000012,
+          "peak_rss_kib": 51004,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "merge_model",
+          "repeat": 1,
+          "seconds": 0.10783592400002817,
+          "peak_rss_kib": 10752,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shell_preflight",
+          "repeat": 1,
+          "seconds": 3.396015394000017,
+          "peak_rss_kib": 10240,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shardcheck",
+          "repeat": 2,
+          "seconds": 0.1365430280000055,
+          "peak_rss_kib": 10624,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "junitparser_merge",
+          "repeat": 2,
+          "seconds": 6.222358093000025,
+          "peak_rss_kib": 51124,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "merge_model",
+          "repeat": 2,
+          "seconds": 0.11291707299994869,
+          "peak_rss_kib": 10752,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shell_preflight",
+          "repeat": 2,
+          "seconds": 3.3756079080000063,
+          "peak_rss_kib": 10240,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shardcheck",
+          "repeat": 3,
+          "seconds": 0.1383240540000088,
+          "peak_rss_kib": 10624,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "junitparser_merge",
+          "repeat": 3,
+          "seconds": 6.488993363000077,
+          "peak_rss_kib": 51072,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "merge_model",
+          "repeat": 3,
+          "seconds": 0.12598894200004906,
+          "peak_rss_kib": 10752,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shell_preflight",
+          "repeat": 3,
+          "seconds": 3.7154270200001065,
+          "peak_rss_kib": 10240,
+          "exit_code": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    "released_v0_1_1": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "shards": 64,
+      "testcases": 100000,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "methodology": "Three interleaved warm-cache CLI invocations per tool. Linux getrusage(RUSAGE_CHILDREN) high-water RSS from a fresh measurement subprocess, not sum of simultaneous child RSS. Fixture generation excluded. Shared container, no isolated CPU allocation.",
+      "inputs_unchanged": true,
+      "summary": {
+        "shardcheck": {
+          "median_seconds": 0.1712666309999804,
+          "max_peak_rss_mib": 11.25,
+          "all_exit_zero": true
+        },
+        "junitparser_merge": {
+          "median_seconds": 6.192867583000066,
+          "max_peak_rss_mib": 49.875,
+          "all_exit_zero": true
+        },
+        "merge_model": {
+          "median_seconds": 0.11669122600005721,
+          "max_peak_rss_mib": 10.5,
+          "all_exit_zero": true
+        },
+        "shell_preflight": {
+          "median_seconds": 3.472182134000036,
+          "max_peak_rss_mib": 10.0,
+          "all_exit_zero": true
+        }
+      },
+      "observations": [
+        {
+          "tool": "shardcheck",
+          "repeat": 1,
+          "seconds": 0.17451715799995782,
+          "peak_rss_kib": 11520,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "junitparser_merge",
+          "repeat": 1,
+          "seconds": 6.304617497000095,
+          "peak_rss_kib": 51068,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "merge_model",
+          "repeat": 1,
+          "seconds": 0.11669122600005721,
+          "peak_rss_kib": 10752,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shell_preflight",
+          "repeat": 1,
+          "seconds": 3.4647219089999908,
+          "peak_rss_kib": 10240,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shardcheck",
+          "repeat": 2,
+          "seconds": 0.1712666309999804,
+          "peak_rss_kib": 10624,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "junitparser_merge",
+          "repeat": 2,
+          "seconds": 6.192867583000066,
+          "peak_rss_kib": 51072,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "merge_model",
+          "repeat": 2,
+          "seconds": 0.1170251080000071,
+          "peak_rss_kib": 10752,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shell_preflight",
+          "repeat": 2,
+          "seconds": 3.472182134000036,
+          "peak_rss_kib": 10240,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shardcheck",
+          "repeat": 3,
+          "seconds": 0.16240820600000916,
+          "peak_rss_kib": 10624,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "junitparser_merge",
+          "repeat": 3,
+          "seconds": 6.1150849740000695,
+          "peak_rss_kib": 51072,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "merge_model",
+          "repeat": 3,
+          "seconds": 0.11586596400002236,
+          "peak_rss_kib": 10752,
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "shell_preflight",
+          "repeat": 3,
+          "seconds": 3.551239543999941,
+          "peak_rss_kib": 10240,
+          "exit_code": 0,
+          "stderr": ""
+        }
+      ]
+    }
+  }
+}

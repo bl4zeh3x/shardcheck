@@ -95,7 +95,7 @@ The carefully implemented Bash/jq/Python preflight matched ShardCheck on all 29 
 
 The actual `junitparser` 3.2.0 merger, with a conventional failure gate, matched 10 of those 29 contract outcomes. This is a difference in purpose, not evidence that a merger is defective. It does not receive an expected-shard contract. Keep report merging and publishing for their intended purposes.
 
-See [evaluation](docs/EVALUATION.md) for all outcomes, measured costs, counterevidence and the release recommendation. No performance result represents production impact.
+See [the production review](docs/PRODUCTION_REVIEW.md) for the Exevra comparison and current measurements, and [the initial evaluation](docs/EVALUATION.md) for the original benchmark.
 
 ## Documentation
 

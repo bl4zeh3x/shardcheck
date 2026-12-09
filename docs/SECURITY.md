@@ -1,6 +1,6 @@
 # Security and reliability review
 
-Review date 2026-11-16. Self-review and local adversarial tests, not an independent audit.
+Initial review 2026-11-16. Hardening review 2026-12-10. See [the production review](PRODUCTION_REVIEW.md) for changes and verification results.
 
 ## Trust boundary
 

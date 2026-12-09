@@ -32,6 +32,20 @@ The shell baseline implements identity, required attempt, duplicate, digest, cou
 
 The performance fixture contains 64 reports and exactly 100,000 testcase elements. Generation is excluded. Three interleaved warm-cache invocations per tool include process startup. Each invocation has a fresh measurement process using Linux `getrusage(RUSAGE_CHILDREN)` high-water RSS. This reports maximum process high-water RSS propagated through child waits, not the sum of concurrently running process memory. There is no isolated CPU allocation or statistical significance claim. All raw observations are retained. This benchmark is Linux-only.
 
+Use Node 24 to reproduce the GitHub-style local integration cases. These generate real Node JUnit and simulate the GitHub metadata and artifact layout.
+
+```bash
+python benchmarks/workflow_cases.py workflow-cases-local.json
+```
+
+The optional Exevra comparison uses its pinned CLI in a separate npm directory. It copies identical report bytes into the input layout each tool expects and records all exits and diagnostics.
+
+```bash
+npm install --ignore-scripts --prefix /tmp/shardcheck-exevra @exevra-dev/cli@0.4.3
+python benchmarks/exevra_cases.py \
+  /tmp/shardcheck-exevra/node_modules/.bin/exevra exevra-local.json
+```
+
 ## Recreate real-runner compatibility files
 
 These sample tests intentionally fail and skip. Nonzero runner exits are expected. They do not indicate product-suite failures.
