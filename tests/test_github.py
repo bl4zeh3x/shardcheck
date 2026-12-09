@@ -50,6 +50,11 @@ class GitHubManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(Invalid, 'duplicate JSON key'):
             expected_manifest(MAPPING, dict(ENV, SHARDCHECK_NEEDS='{"shard1":{},"shard1":{}}'))
 
+    def test_needs_json_rejects_oversized_integer(self):
+        raw = '{"shard1":' + '9' * 5000 + '}'
+        with self.assertRaisesRegex(Invalid, 'JSON integer exceeds 20 digits'):
+            expected_manifest(MAPPING, dict(ENV, SHARDCHECK_NEEDS=raw))
+
     def test_command_does_not_create_failed_manifest_or_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / 'expected.json'

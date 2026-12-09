@@ -1,7 +1,5 @@
 """Offline adapter for a trusted GitHub Actions needs context."""
-import json
-
-from .core import Invalid, MAX_JSON, require, unique_object, validate_manifest
+from .core import Invalid, MAX_JSON, parse_json, require, validate_manifest
 
 
 def expected_manifest(bindings, env):
@@ -12,11 +10,12 @@ def expected_manifest(bindings, env):
         require(job not in mapping, f'duplicate job mapping {job!r}')
         mapping[job] = shard
     raw = env.get('SHARDCHECK_NEEDS', '')
-    require(len(raw.encode('utf-8')) <= MAX_JSON, 'GitHub needs context exceeds size limit')
     try:
-        needs = json.loads(raw, object_pairs_hook=unique_object)
-    except (json.JSONDecodeError, RecursionError) as error:
-        raise Invalid('SHARDCHECK_NEEDS must contain a GitHub needs JSON object') from error
+        size = len(raw.encode('utf-8'))
+    except UnicodeError as error:
+        raise Invalid('SHARDCHECK_NEEDS must be UTF-8') from error
+    require(size <= MAX_JSON, 'GitHub needs context exceeds size limit')
+    needs = parse_json(raw, 'SHARDCHECK_NEEDS must contain a GitHub needs JSON object')
     require(isinstance(needs, dict), 'GitHub needs context must be an object')
     run, commit = env.get('GITHUB_RUN_ID'), env.get('GITHUB_SHA')
     require(run, 'GITHUB_RUN_ID is required')

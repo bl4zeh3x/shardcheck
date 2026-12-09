@@ -77,6 +77,21 @@ class ContractTests(unittest.TestCase):
                 with self.assertRaises(core.Invalid):
                     core.load_json(path)
 
+    def test_oversized_json_integer_preserves_distinct_exit_codes(self):
+        oversized = b'{"version":' + b'9' * 5000 + b'}'
+        for target, expected in [('manifest', 3), ('receipt', 2)]:
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as tmp:
+                manifest, reports = build(Path(tmp), 'complete')
+                path = manifest if target == 'manifest' else reports / 'shard-1' / 'receipt.json'
+                path.write_bytes(oversized)
+                result = subprocess.run(
+                    [sys.executable, '-m', 'shardcheck', 'check', str(manifest), str(reports), '--json'],
+                    capture_output=True, text=True)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertEqual(json.loads(result.stdout)['verdict'], 'unknown')
+                self.assertIn('JSON integer exceeds 20 digits', result.stdout)
+                self.assertEqual(result.stderr, '')
+
     def test_strict_manifest_types(self):
         for field, value in [('version', True), ('version', 2), ('commit', 'abc'), ('run', '\x1b[0m'), ('shards', [])]:
             with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp:

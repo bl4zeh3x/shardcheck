@@ -4,7 +4,7 @@
 
 A report with 10 passing tests may represent one shard of a 30-test suite. ShardCheck checks the independently declared shard identities and required attempts, then reports evidence completeness separately from test outcomes.
 
-This is **0.1.0rc3**, an installable private evaluation candidate. Linux checks and an AI-assisted usability exercise are documented. Hosted GitHub Actions and Windows execution remain unverified.
+This is **0.1.0rc4**, an installable private evaluation candidate. Linux checks and an AI-assisted usability exercise are documented. Hosted GitHub Actions and Windows execution remain unverified.
 
 ## Install and try
 
@@ -15,7 +15,7 @@ From the unpacked candidate, without downloading runtime dependencies
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index dist/shardcheck-0.1.0rc3-py3-none-any.whl
+python -m pip install --no-index dist/shardcheck-0.1.0rc4-py3-none-any.whl
 shardcheck --version
 python examples/demo.py
 ```

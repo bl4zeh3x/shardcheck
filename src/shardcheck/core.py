@@ -76,13 +76,29 @@ def unique_object(pairs):
     return obj
 
 
+def json_integer(value):
+    require(len(value.removeprefix('-')) <= 20, 'JSON integer exceeds 20 digits')
+    return int(value)
+
+
+def reject_constant(_):
+    raise Invalid('nonfinite JSON number')
+
+
+def parse_json(text, message='invalid UTF-8 JSON'):
+    try:
+        return json.loads(text, object_pairs_hook=unique_object,
+                          parse_int=json_integer, parse_constant=reject_constant)
+    except (json.JSONDecodeError, RecursionError) as error:
+        raise Invalid(message) from error
+
+
 def load_json(path):
     try:
-        return json.loads(read_bytes(path, MAX_JSON).decode('utf-8'),
-                          object_pairs_hook=unique_object,
-                          parse_constant=lambda _: (_ for _ in ()).throw(Invalid('nonfinite JSON number')))
-    except (UnicodeError, json.JSONDecodeError, RecursionError) as error:
+        text = read_bytes(path, MAX_JSON).decode('utf-8')
+    except UnicodeError as error:
         raise Invalid('invalid UTF-8 JSON') from error
+    return parse_json(text)
 
 
 def manifest(path):

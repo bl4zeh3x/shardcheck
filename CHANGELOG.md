@@ -19,3 +19,8 @@ Development corrections retained in local history and evidence include namespace
 - Install the publisher staging command with the CLI. Existing staging scripts remain compatible.
 - Recheck selected report digests and remove partial staging output on a validation or write failure.
 - Pin workflow actions to immutable revisions and fail the validation workflow when artifact download fails or the validator provides no exit status.
+
+## 0.1.0rc4 — JSON validation
+
+- Reject oversized integer literals before converting them. Malformed JSON returns the documented setup or evidence error without a traceback.
+- Apply the same duplicate-key and nonfinite-number checks when reading a GitHub job context or staging result.

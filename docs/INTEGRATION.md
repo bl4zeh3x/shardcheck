@@ -12,7 +12,7 @@ For the full hosted validation matrix, use [the private validation guide](PRIVAT
 
 The two YAML files are a realistic **unexecuted hosted recipe**. The CLI integration is tested locally. Hosted results are pending.
 
-1. In a private evaluation checkout, place the supplied wheel at `vendor/shardcheck-0.1.0rc3-py3-none-any.whl`.
+1. In a private evaluation checkout, place the supplied wheel at `vendor/shardcheck-0.1.0rc4-py3-none-any.whl`.
 2. Copy `examples/github-actions.yml` to `.github/workflows/shardcheck-demo.yml` and `examples/shard-job.yml` to `.github/workflows/shard-job.yml`. Keep the example Python/Node files available at their current paths.
 3. After authorization for hosted use, manually dispatch the workflow. It runs three explicit jobs calling one reusable job. Replace the ten-case demonstration runner with your actual whole-shard command when adapting it.
 4. Each shard exposes its current `GITHUB_RUN_ATTEMPT` before testing, writes its JUnit, creates a receipt, and uploads a uniquely named artifact including run, shard and attempt. A test failure still allows evidence upload. Missing/incomplete reports remain invalid.

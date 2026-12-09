@@ -1,17 +1,17 @@
 """Stage the reports selected by a trusted ShardCheck result."""
 import hashlib
-import json
 from pathlib import Path
 import shutil
 
-from .core import DIGEST, MAX_REPORT, MAX_SHARDS, Invalid, no_links, read_bytes, require
+from .core import DIGEST, MAX_REPORT, MAX_SHARDS, Invalid, no_links, parse_json, read_bytes, require
 
 
 def prepare(result_path, artifacts, destination):
     try:
-        result = json.loads(Path(result_path).read_text(encoding='utf-8'))
-    except (UnicodeError, json.JSONDecodeError, RecursionError) as error:
+        text = Path(result_path).read_text(encoding='utf-8')
+    except UnicodeError as error:
         raise Invalid('invalid check result JSON') from error
+    result = parse_json(text, 'invalid check result JSON')
     require(isinstance(result, dict) and result.get('version') == 1,
             'expected a version 1 check result')
     require(result.get('complete') is True and result.get('exit_code') in (0, 1),

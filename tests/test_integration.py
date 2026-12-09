@@ -86,6 +86,17 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(before, {p.name: p.read_bytes() for p in destination.iterdir()})
 
 
+    def test_stage_reports_invalid_json_without_creating_destination(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            result, destination = root / 'result.json', root / 'publishable'
+            result.write_text('{"version":' + '9' * 5000 + '}', encoding='utf-8')
+            run = subprocess.run([sys.executable, '-m', 'shardcheck', 'stage', str(result),
+                                  str(root), str(destination)], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 3, run.stderr)
+            self.assertIn('JSON integer exceeds 20 digits', run.stderr)
+            self.assertFalse(destination.exists())
+
     def test_installed_module_demo(self):
         result = subprocess.run([sys.executable, str(ROOT / 'examples/demo.py')], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

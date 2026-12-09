@@ -7,7 +7,7 @@ Run commands from the unpacked `shardcheck` directory. Test logs and JSON eviden
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index dist/shardcheck-0.1.0rc3-py3-none-any.whl
+python -m pip install --no-index dist/shardcheck-0.1.0rc4-py3-none-any.whl
 python -m unittest discover -s tests -v
 python examples/demo.py
 ```
